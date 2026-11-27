@@ -2,39 +2,34 @@
 // off, ?static (used by build-pdf.sh), or reduced motion, the page is complete
 // as written in the HTML.
 //
-// - hero: pinned for one screen on wider viewports while the 3D name recedes
-// - statement: words light up as it scrolls through
-// - results: numbers count up once; work cards rise in; the record fades in
-// - nav: translucent bar appears once the hero has passed
-// - print: every tween and pin is reverted before printing, rebuilt after
+// - hero: the page "builds" on load (name types in, cut-out rises, numbers count)
+//   while the agent cursors work on it; the 3D word recedes as the hero scrolls away
+// - sections: each headline types in and its blocks rise as the section arrives
+// - statement: words light up as it scrolls through; photos drift in their frames
+// - buttons pull toward the pointer, work cards tilt
+// - print: every tween is reverted before printing
 
 const STATIC = new URLSearchParams(location.search).has("static");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const root = document.documentElement;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-// ── 3D name, loaded after the page is usable ───────────────────────────────
-let hero3d = null;
+// ── 3D word ─────────────────────────────────────────────────────────────────
+let word3d = null;
 async function load3d() {
   try {
-    const { startHero } = await import("./hero3d.js");
-    hero3d = await startHero({
-      canvas: document.getElementById("name3d"),
-      anchor: document.querySelector(".hero .name"),
-      hero: document.querySelector(".hero"),
-      reduced,
-    });
+    const { startWord } = await import("./word3d.js");
+    word3d = await startWord({ canvas: $("#word3d"), anchor: $(".giant"), hero: $(".hero"), reduced });
   } catch (err) {
-    console.warn("3D name unavailable, keeping the HTML name", err);
+    console.warn("3D word unavailable, keeping the HTML word", err);
   }
-}
-const idle = (fn) => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 300));
-if (!STATIC) {
-  if (document.readyState === "complete") idle(load3d);
-  else addEventListener("load", () => idle(load3d), { once: true });
+  return word3d;
 }
 
 // ── count-up helpers ────────────────────────────────────────────────────────
-const counts = [...document.querySelectorAll("[data-count]")]
+const counts = $$("[data-count]")
   .map((el) => {
     const final = el.textContent.trim();
     const m = final.match(/^(\D*)([\d,]*\.?\d+)(\D*)$/);
@@ -46,6 +41,19 @@ const counts = [...document.querySelectorAll("[data-count]")]
 const fmt = (c, v) =>
   c.pre + v.toLocaleString("en-US", { minimumFractionDigits: c.dec, maximumFractionDigits: c.dec }) + c.post;
 const finishCounts = () => counts.forEach((c) => (c.el.textContent = c.final));
+function countUp(gsap, scope, delay = 0, step = 0.08) {
+  counts
+    .filter((c) => scope.contains(c.el))
+    .forEach((c, i) => {
+      const o = { v: 0 };
+      c.el.textContent = fmt(c, 0);
+      gsap.to(o, {
+        v: c.value, duration: 1.2, ease: "power2.out", delay: delay + i * step,
+        onUpdate: () => (c.el.textContent = fmt(c, o.v)),
+        onComplete: () => (c.el.textContent = c.final),
+      });
+    });
+}
 
 // Wrap each word of an element in a span, keeping the spaces as text.
 function splitWords(el) {
@@ -64,136 +72,218 @@ function splitWords(el) {
   }
   el.dataset.split = "1";
 }
+// Split a headline line into characters for the typing effect. The whole line
+// stays readable to assistive tech through a visually hidden copy.
+function splitChars(el) {
+  if (el.dataset.split) return $$(".ch", el);
+  const text = el.textContent;
+  const sr = document.createElement("span");
+  sr.className = "sr";
+  sr.textContent = text;
+  const vis = document.createElement("span");
+  vis.setAttribute("aria-hidden", "true");
+  for (const ch of text) {
+    const s = document.createElement("span");
+    s.className = "ch";
+    s.textContent = ch;
+    vis.append(s);
+  }
+  el.textContent = "";
+  el.append(sr, vis);
+  el.dataset.split = "1";
+  return $$(".ch", el);
+}
+
+// ── the hero builds itself ──────────────────────────────────────────────────
+function intro(gsap, crew) {
+  const hero = $(".hero");
+  const h1 = $(".name", hero);
+  const nameW = $$(".name .w", hero);
+  const hello = $(".hello", hero);
+  const rest = [$(".role", hero), $(".pitch", hero), $(".cta", hero), $(".contact", hero)];
+  const cut = $(".cut", hero);
+  const proofList = $(".proof", hero);
+  const proof = $$(".proof li", hero);
+  const nav = $(".topnav");
+  const giant = $(".giant", hero);
+
+  gsap.set([hello, ...rest], { opacity: 0, y: 18 });
+  gsap.set(nameW, { opacity: 1, clipPath: "inset(0 100% 0 0)" });
+  gsap.set(cut, { opacity: 0, yPercent: 5 });
+  gsap.set(proof, { opacity: 0, x: 26 });
+  gsap.set(nav, { opacity: 0, y: -30 });
+  gsap.set(giant, { opacity: 0 });
+  root.classList.remove("js-intro"); // inline states have taken over from the first-paint CSS
+
+  // The word: 3D when WebGL is there, the HTML gradient word when it is not.
+  load3d().then((w) => {
+    if (!w) gsap.to(giant, { opacity: 1, duration: 0.9, ease: "power2.out" });
+  });
+
+  const tl = gsap.timeline({ delay: 0.1 });
+  tl.to(hello, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0)
+    .to(nameW, { clipPath: "inset(0 0% 0 0)", duration: 0.55, ease: "steps(9)", stagger: 0.3 }, 0.15)
+    .to(cut, { opacity: 1, yPercent: 0, duration: 1.1, ease: "power3.out" }, 0.55)
+    .to(rest, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", stagger: 0.1 }, 0.95)
+    .to(proof, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out", stagger: 0.12 }, 1.25)
+    .add(() => countUp(gsap, proofList, 0, 0.12), 1.25)
+    .to(nav, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 1.4)
+    .add(() => gsap.set([hello, ...rest, ...nameW, ...proof, nav], { clearProps: "transform,clipPath,opacity" }), 2.4);
+
+  if (crew) {
+    const a = (name, i) => crew.byName[name] || crew.agents[i % crew.agents.length];
+    crew.goTo(a("Copy", 0), h1, "end", { duration: 0.7 });
+    crew.box(a("Copy", 0), h1, "typing", { delay: 0.2, hold: 0.9 });
+    crew.goTo(a("Layout", 1), cut, "mid", { duration: 0.9, delay: 0.3 });
+    crew.box(a("Layout", 1), cut, "", { delay: 0.65, hold: 0.8, dims: true, pad: 0 });
+    if (crew.byName.Motion) {
+      crew.goTo(crew.byName.Motion, giant, "mid", { duration: 0.9, delay: 0.15 });
+      crew.box(crew.byName.Motion, giant, "letters in", { delay: 0.5, hold: 1.0, pad: 0 });
+    }
+    if (crew.byName.Score) {
+      crew.goTo(crew.byName.Score, proofList, "start", { duration: 0.8, delay: 1.0 });
+      crew.box(crew.byName.Score, proofList, "sources checked", { delay: 1.45, hold: 0.8, pad: 6 });
+    }
+    crew.goTo(a("QA", 2), $(".cta", hero), "end", { duration: 0.8, delay: 1.5 });
+    crew.box(a("QA", 2), $(".mast-id", hero), "passed ✓", { delay: 1.95, hold: 0.9, pad: 10 });
+    if (crew.byName.Deploy) {
+      crew.goTo(crew.byName.Deploy, nav, "end", { duration: 0.8, delay: 1.7 });
+      crew.box(crew.byName.Deploy, nav, "live", { delay: 2.15, hold: 0.7, pad: 4 });
+    }
+    tl.add(() => {
+      crew.rest(a("Layout", 1), cut, 0);
+      crew.rest(a("QA", 2), $(".cta", hero), 0.2);
+      crew.startIdle();
+    }, 3.1);
+  }
+}
 
 // ── the scroll story ────────────────────────────────────────────────────────
-function build(gsap) {
-  const hero = document.querySelector(".hero");
-  const nav = document.querySelector(".topnav");
-  const mm = gsap.matchMedia();
-
-  // Desktop: hold the hero for one screen while it recedes.
-  mm.add("(min-width: 768px)", () => {
-    gsap
-      .timeline({
-        scrollTrigger: {
-          trigger: hero,
-          start: "top top",
-          end: "+=50%", // half a screen: the 3D moment lands without delaying the evidence
-          pin: true,
-          scrub: true,
-          onUpdate: (st) => hero3d?.setProgress(st.progress),
-        },
-      })
-      .to(".hero-meta", { y: -70, opacity: 0, ease: "none" }, 0)
-      .to(".photo", { y: -160, opacity: 0, ease: "none" }, 0)
-      .to(".hero .name", { opacity: 0, ease: "none" }, 0.15);
-  });
-  // Phones: no pin, but the name still reacts as the hero scrolls away.
-  mm.add("(max-width: 767px)", () => {
-    window.ScrollTrigger.create({
-      trigger: hero,
-      start: "top top",
-      end: "bottom top",
-      onUpdate: (st) => hero3d?.setProgress(st.progress),
-    });
-  });
+function build(gsap, crew) {
+  const ST = window.ScrollTrigger;
+  const hero = $(".hero");
+  let turn = 0;
 
   const ctx = gsap.context(() => {
+    // Hero: the word recedes and the layers separate as it scrolls away.
+    gsap
+      .timeline({
+        scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true, onUpdate: (st) => word3d?.setProgress(st.progress) },
+      })
+      .to(".giant", { yPercent: 14, ease: "none" }, 0)
+      .to(".cut img", { yPercent: -3, ease: "none" }, 0)
+      .to(".mast-id", { y: -46, ease: "none" }, 0)
+      .to(".proof", { y: -80, ease: "none" }, 0);
+
     // Statement: grey to white, word by word, tied to scroll. The floor stays at
     // 0.4 so the unlit words still pass AA for large text while someone scans.
     gsap.fromTo(
       ".statement .word",
       { opacity: 0.4 },
-      { opacity: 1, ease: "none", stagger: 0.1, scrollTrigger: { trigger: ".statement", start: "top 82%", end: "bottom 48%", scrub: true } }
-    );
-    gsap.from([".lede", ".open"], {
-      y: 28, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.12,
-      scrollTrigger: { trigger: ".lede", start: "top 88%" },
-    });
-
-    // Desk photo: rises in, then drifts inside its frame as the page scrolls.
-    gsap.from(".work-photo", {
-      y: 60, opacity: 0, scale: 0.96, duration: 1.1, ease: "power3.out",
-      scrollTrigger: { trigger: ".work-photo", start: "top 90%" },
-    });
-    gsap.fromTo(".work-photo img", { yPercent: -5 }, {
-      yPercent: 5, ease: "none",
-      scrollTrigger: { trigger: ".work-photo", start: "top bottom", end: "bottom top", scrub: true },
-    });
-
-    // Companies: logos arrive one after another, row by row.
-    gsap.utils.toArray(".logo-row").forEach((row) =>
-      gsap.from(row.querySelectorAll(".logo-label, li"), {
-        y: 18, opacity: 0, duration: 0.7, ease: "power2.out", stagger: 0.06,
-        scrollTrigger: { trigger: row, start: "top 90%" },
-      })
+      { opacity: 1, ease: "none", stagger: 0.1, scrollTrigger: { trigger: ".statement", start: "top 80%", end: "bottom 52%", scrub: true } }
     );
 
-    // Results: each tile rises and counts its number up as it arrives. The
-    // tile is both trigger and target, so ScrollTrigger measures it untransformed.
-    gsap.utils.toArray(".stats > div").forEach((tile, i) => {
-      const c = counts.find((x) => tile.contains(x.el));
-      const o = { v: 0 };
-      if (c) c.el.textContent = fmt(c, 0);
-      gsap.from(tile, {
-        y: 44, opacity: 0, duration: 0.9, ease: "power3.out", delay: (i % 3) * 0.07,
-        scrollTrigger: { trigger: tile, start: "top 94%" },
-        onStart: () =>
-          c &&
-          gsap.to(o, {
-            v: c.value, duration: 1.1, ease: "power2.out",
-            onUpdate: () => (c.el.textContent = fmt(c, o.v)),
-            onComplete: () => (c.el.textContent = c.final),
-          }),
-      });
-    });
-
-    // Selected work: cards rise in a stagger, then hand transform back to the tilt.
-    gsap.from(".work article", {
-      y: 56, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.08, clearProps: "transform",
-      scrollTrigger: { trigger: ".work", start: "top 84%" },
-    });
-
-    // Network photos: rise in turn, then drift inside their frames.
-    gsap.from(".net-photo", {
-      y: 60, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.12,
-      scrollTrigger: { trigger: ".net", start: "top 86%" },
-    });
-    gsap.utils.toArray(".net-frame img").forEach((img) =>
+    // Photos drift inside their frames as the page scrolls.
+    $$(".work-photo .frame img, .net-frame img").forEach((img) =>
       gsap.fromTo(img, { yPercent: -4 }, {
         yPercent: 4, ease: "none",
         scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true },
       })
     );
+    gsap.fromTo(".note", { rotate: -9, y: 30 }, {
+      rotate: -4, y: 0, ease: "none",
+      scrollTrigger: { trigger: ".work-photo", start: "top 85%", end: "top 30%", scrub: true },
+    });
 
-    // The record: a quick fade so it can be skimmed.
-    gsap.utils.toArray("[data-reveal]").forEach((el) =>
-      gsap.from(el, { y: 22, opacity: 0, duration: 0.7, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 92%" } })
-    );
+    // Sections: the headline types in, then the blocks rise, while agents work on them.
+    $$("[data-build]").forEach((sec) => {
+      const head = $(".big", sec);
+      const lines = $$(".big .l", sec).map(splitChars);
+      const items = $$("[data-b]", sec);
+      if (lines.length) gsap.set(lines.flat(), { opacity: 0 });
+      gsap.set(items, { opacity: 0, y: 38 });
+      const tl = gsap.timeline({ paused: true });
+      lines.forEach((chars, i) =>
+        tl.to(chars, { opacity: 1, duration: 0.01, stagger: Math.min(0.05, 0.45 / chars.length) }, i * 0.32)
+      );
+      tl.to(items, { opacity: 1, y: 0, duration: 0.85, ease: "power3.out", stagger: 0.075, clearProps: "transform" }, lines.length ? 0.4 : 0);
 
-    // Nav appears once the hero has gone.
-    window.ScrollTrigger.create({
-      trigger: ".intro",
-      start: "top 55%",
-      onEnter: () => nav.classList.add("show"),
-      onLeaveBack: () => nav.classList.remove("show"),
+      ST.create({
+        trigger: sec,
+        start: "top 76%",
+        once: true,
+        onEnter: (self) => {
+          // Reached by a jump (reload mid-page, anchor link): show it, skip the show.
+          const passed = sec.getBoundingClientRect().bottom < 0;
+          if (passed) return tl.progress(1);
+          tl.play();
+          countUp(gsap, sec, lines.length ? 0.45 : 0.05);
+          if (!crew || self.getVelocity() > 2600) return;
+          const n = crew.agents.length;
+          const a = (name, i) => crew.byName[name] || crew.agents[(turn + i) % n];
+          turn++;
+          if (head) {
+            crew.goTo(a("Copy", 0), head, "end", { duration: 0.75 });
+            crew.box(a("Copy", 0), head, "typing", { delay: 0.12, hold: 0.75 });
+            crew.rest(a("Copy", 0), head, 1.7);
+          }
+          const jobs = [
+            [a("Layout", 1), { dims: true }],
+            [a("Motion", 2), { text: "easing in" }],
+            [a("QA", 3), { text: "checked ✓" }],
+          ];
+          items.slice(0, 3).forEach((it, i) => {
+            const [ag, o] = jobs[i];
+            crew.goTo(ag, it, "mid", { duration: 0.85, delay: 0.35 + i * 0.26 });
+            crew.box(ag, it, o.text || "", { delay: 0.75 + i * 0.26, hold: 0.55, pad: 5, dims: !!o.dims });
+            crew.rest(ag, it, 1.9 + i * 0.26);
+          });
+        },
+      });
+    });
+
+    // Nav: mark the section in view.
+    $$(".topnav .links a[href^='#']").forEach((link) => {
+      const target = $(link.getAttribute("href"));
+      if (!target) return;
+      ST.create({
+        trigger: target, start: "top 46%", end: "bottom 46%",
+        onToggle: (self) => link.classList.toggle("on", self.isActive),
+      });
     });
   });
 
   return {
     revert() {
-      mm.revert();
       ctx.revert();
       finishCounts();
-      nav.classList.remove("show");
+      $$(".topnav .on").forEach((l) => l.classList.remove("on"));
     },
   };
 }
 
+// Buttons lean toward the pointer and settle back when it leaves.
+function magnets(gsap) {
+  if (!fine) return;
+  for (const el of $$("[data-magnet]")) {
+    const xTo = gsap.quickTo(el, "x", { duration: 0.5, ease: "power3.out" });
+    const yTo = gsap.quickTo(el, "y", { duration: 0.5, ease: "power3.out" });
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      xTo((e.clientX - (r.left + r.width / 2)) * 0.22);
+      yTo((e.clientY - (r.top + r.height / 2)) * 0.34);
+    });
+    el.addEventListener("pointerleave", () => {
+      xTo(0);
+      yTo(0);
+    });
+  }
+}
+
 // Cursor tilt on the work cards, smoothed so it settles rather than snaps.
 function tilt() {
-  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  for (const card of document.querySelectorAll("[data-tilt]")) {
+  if (!fine) return;
+  for (const card of $$("[data-tilt]")) {
     let tx = 0, ty = 0, x = 0, y = 0, raf = 0, last = 0;
     const step = (t) => {
       const dt = Math.min(0.05, last ? (t - last) / 1000 : 0.016);
@@ -201,7 +291,7 @@ function tilt() {
       const k = 1 - Math.exp(-dt * 12);
       x += (tx - x) * k;
       y += (ty - y) * k;
-      card.style.transform = `perspective(900px) rotateX(${y.toFixed(3)}deg) rotateY(${x.toFixed(3)}deg)`;
+      card.style.transform = `perspective(1000px) rotateX(${y.toFixed(3)}deg) rotateY(${x.toFixed(3)}deg)`;
       if (Math.abs(tx - x) > 0.01 || Math.abs(ty - y) > 0.01) raf = requestAnimationFrame(step);
       else {
         raf = 0;
@@ -213,8 +303,9 @@ function tilt() {
       const r = card.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width - 0.5;
       const py = (e.clientY - r.top) / r.height - 0.5;
-      tx = px * 7;
-      ty = -py * 7;
+      const k = r.width > 700 ? 2.4 : 6;
+      tx = px * k;
+      ty = -py * k;
       card.style.setProperty("--mx", `${(px + 0.5) * 100}%`);
       card.style.setProperty("--my", `${(py + 0.5) * 100}%`);
       if (!raf) raf = requestAnimationFrame(step);
@@ -230,15 +321,30 @@ function tilt() {
 const gsap = window.gsap;
 if (!STATIC && !reduced && gsap && window.ScrollTrigger) {
   gsap.registerPlugin(window.ScrollTrigger);
-  root.classList.add("motion", "nav-auto");
-  splitWords(document.querySelector(".statement"));
-  let story = build(gsap);
+  root.classList.add("motion");
+  splitWords($(".statement"));
+
+  let crew = null;
+  try {
+    const { createAgents } = await import("./agents.js");
+    crew = createAgents(gsap, { count: matchMedia("(max-width: 860px)").matches ? 3 : 7 });
+    crew.you();
+  } catch (err) {
+    console.warn("agent cursors unavailable", err);
+  }
+
+  intro(gsap, crew);
+  const story = build(gsap, crew);
+  magnets(gsap);
   tilt();
-  addEventListener("beforeprint", () => story.revert());
-  addEventListener("afterprint", () => {
-    story = build(gsap);
-    window.ScrollTrigger.refresh();
-  });
-  // Fonts change line breaks; re-measure pins and triggers once they land.
+
+  addEventListener("beforeprint", () => {
+    crew?.pause(true);
+    story.revert();
+  }, { once: true });
+  // Fonts change line breaks; re-measure triggers once they land.
   document.fonts?.ready.then(() => window.ScrollTrigger.refresh());
+  addEventListener("load", () => window.ScrollTrigger.refresh(), { once: true });
+} else {
+  root.classList.remove("js-intro");
 }

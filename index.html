@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Devondre Woodard — AI Automation &amp; GTM Engineer</title>
-<meta name="description" content="Devondre Woodard builds growth and automation systems with AI: outbound prospecting, paid acquisition, ticketing integrations and always-on services. QA and sales background at Intuit QuickBooks and Hertz.">
+<meta name="description" content="Devondre Woodard builds AI agents and go-to-market systems: outbound prospecting, messaging agents, paid acquisition and always-on services. QA and sales background at Intuit QuickBooks and Hertz.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Devondre Woodard — AI Automation & GTM Engineer">
 <meta property="og:description" content="Systems that find buyers, start conversations and report what really happened — tested like a QA engineer.">
@@ -15,17 +15,20 @@
 <meta property="og:image:alt" content="Devondre Woodard, AI Automation and GTM Engineer">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://devondrewoodard-web.github.io/devondre-woodard/">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23FF6A2B'/%3E%3Cstop offset='.5' stop-color='%23FF2E7E'/%3E%3Cstop offset='1' stop-color='%239B5CFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'%3EDW%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0a0908">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23F2491D'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%230a0908' text-anchor='middle'%3EDW%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anton.ttf" as="font" type="font/ttf" crossorigin media="screen">
+<script src="js/boot.js"></script>
 <style>
 @font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
 @font-face{font-family:"IBM Plex Mono";src:url(fonts/plexmono-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"IBM Plex Mono";src:url(fonts/plexmono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Anton";src:url(fonts/anton.ttf) format("truetype");font-weight:400;font-display:swap}
 
 /* ════════════════════════════════════════════════════════════════════════
    BASE — the light layout. Print uses this untouched (see @media print);
-   the dark "Pro" look is layered on top inside @media screen further down,
+   the dark poster look is layered on top inside @media screen further down,
    so nothing about the two-page PDF depends on the screen design.
    ════════════════════════════════════════════════════════════════════════ */
 :root{
@@ -43,11 +46,11 @@
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img{display:block;max-width:100%;height:auto}
-ul{list-style:none}
+ul,ol{list-style:none}
 a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--rule);text-underline-offset:3px}
 a:hover{text-decoration-color:var(--accent)}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-.topnav,#name3d{display:none}
+.topnav,#word3d{display:none}
 
 .page{max-width:1120px;margin:0 auto;padding:56px 40px 64px}
 
@@ -56,7 +59,6 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
 .name{font-size:clamp(48px,9vw,108px);font-weight:720;font-stretch:76%;letter-spacing:-.035em;line-height:.9}
 .role{margin-top:14px;font-size:clamp(19px,2vw,24px);font-weight:560;letter-spacing:-.01em;color:var(--accent)}
 .contact{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font-family:var(--mono);font-size:13.5px;color:var(--ink-2)}
-.contact .pdf{color:var(--accent);text-decoration-color:currentColor}
 .m-only{display:none}
 .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
 
@@ -69,7 +71,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
 
 /* ── sections ─────────────────────────────────────────── */
 .sec{display:grid;grid-template-columns:172px minmax(0,1fr);column-gap:40px;border-top:1px solid var(--ink);padding:26px 0 42px}
-.sec>h2{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding-top:5px}
+.sec h2{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding-top:5px}
 
 /* results */
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 32px}
@@ -125,212 +127,369 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
 .foot{border-top:1px solid var(--ink);padding-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-family:var(--mono);font-size:12.5px;color:var(--ink-3)}
 
 /* ════════════════════════════════════════════════════════════════════════
-   SCREEN — the dark "Pro" page. Gradient type, glass, lit 3D name (js/hero3d.js)
-   and scroll motion (js/main.js). Everything here is screen-only.
+   SCREEN — the dark poster page. Anton display type on warm black with one
+   vermilion accent; a lit 3D word behind the cut-out (js/word3d.js), agent
+   cursors that assemble each section (js/agents.js) and scroll motion
+   (js/main.js). Everything here is screen-only.
    ════════════════════════════════════════════════════════════════════════ */
 @media screen{
   :root{
-    --paper:#000;--ink:#f5f5f7;--ink-2:#a1a1a6;--ink-3:#86868b;--rule:rgba(255,255,255,.12);--accent:#ff6a2b;
-    --spectrum:linear-gradient(100deg,#ff6a2b 0%,#ff2e7e 34%,#9b5cff 67%,#3da9ff 100%);
-    --hair:rgba(255,255,255,.14);
+    --paper:#0a0908;--ink:#f4f1ea;--ink-2:#b9b4aa;--ink-3:#8d887f;--rule:rgba(244,241,234,.13);--accent:#f2491d;
+    --card:#131110;--hair:rgba(244,241,234,.14);--cream:#f4f1ea;--black:#0a0908;
+    --display:"Anton","Bricolage Grotesque",Impact,sans-serif;
+    --out:cubic-bezier(.2,.8,.2,1);
     color-scheme:dark;
   }
-  html{background:#000}
-  body{overflow-x:clip;background:
-    radial-gradient(1100px 640px at 10% -6%,rgba(255,106,43,.17),transparent 62%),
-    radial-gradient(980px 660px at 94% 0%,rgba(155,92,255,.20),transparent 62%),
-    radial-gradient(900px 700px at 50% 40%,rgba(61,169,255,.07),transparent 70%) #000;
-    background-repeat:no-repeat}
-  /* film grain: keeps the gradients from reading as flat CSS defaults */
-  body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.055;
+  html{background:var(--paper);overflow-x:clip}
+  body{position:relative;overflow-x:clip;background:var(--paper)}
+  /* film grain: keeps the flat black from reading as a CSS default */
+  body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.06;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-  a{text-decoration-color:rgba(255,255,255,.28)}
+  ::selection{background:var(--accent);color:var(--black)}
+  a{text-decoration-color:rgba(244,241,234,.3)}
   a:hover{text-decoration-color:var(--accent)}
+  .print-only{display:none}
+  .page{max-width:1240px;padding:0 40px}
 
-  /* one gradient family, used everywhere colour appears */
-  .role,.stats dt,.kind,.sec>h2,.results b{background:var(--spectrum);-webkit-background-clip:text;background-clip:text;color:transparent}
+  /* ── type system ── */
+  .big{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(50px,9.4vw,138px);line-height:.93;letter-spacing:.006em;color:var(--ink)}
+  .big.sm{font-size:clamp(40px,6.6vw,98px)}
+  .big .l{display:block}
+  .big .hot{color:var(--accent)}
+  .sec h2,.kick{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);padding-top:0}
+  .sec h2::before,.kick::before{content:"";width:28px;height:2px;background:var(--accent)}
 
-  /* ── translucent nav ── */
-  .topnav{display:flex;align-items:center;justify-content:space-between;gap:16px;position:fixed;top:0;left:0;right:0;z-index:40;height:52px;
-    padding:0 max(20px,calc(50% - 540px));background:rgba(12,12,14,.62);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
-    border-bottom:1px solid rgba(255,255,255,.08);font-size:13.5px}
-  .topnav a{text-decoration:none;color:var(--ink-2);transition:color .2s}
-  .topnav a:hover{color:var(--ink)}
-  .topnav .brand{color:var(--ink);font-weight:650;letter-spacing:-.01em}
-  .topnav .links{display:flex;align-items:center;gap:22px}
-  .topnav .pdf{color:#000;background:#f5f5f7;border-radius:980px;padding:3px 12px;font-weight:550}
-  .topnav .pdf:hover{color:#000;background:#fff}
-  html.nav-auto .topnav{opacity:0;transform:translateY(-100%);pointer-events:none;transition:opacity .35s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
-  html.nav-auto .topnav.show{opacity:1;transform:none;pointer-events:auto}
+  /* ── buttons ── */
+  .btn{position:relative;display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:6px;overflow:hidden;isolation:isolate;
+    font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;white-space:nowrap;
+    transition:color .3s var(--out),border-color .3s}
+  .btn::before{content:"";position:absolute;inset:0;z-index:-1;transform:translateY(102%);transition:transform .5s var(--out)}
+  .btn:hover::before,.btn:focus-visible::before{transform:none}
+  .btn.hot{background:var(--accent);color:var(--black)}
+  .btn.hot::before{background:var(--cream)}
+  .btn.ghost{border:1px solid rgba(244,241,234,.32);color:var(--ink)}
+  .btn.ghost::before{background:var(--accent)}
+  .btn.ghost:hover,.btn.ghost:focus-visible{color:var(--black);border-color:var(--accent)}
+  .btn .ar{font-family:var(--sans);font-size:16px;letter-spacing:0;transition:transform .4s var(--out)}
+  .btn:hover .ar{transform:translate(3px,-3px)}
+
+  /* ── island nav ── */
+  .topnav{display:flex;position:fixed;top:14px;left:50%;translate:-50% 0;z-index:40;align-items:center;gap:2px;padding:5px;border-radius:999px;
+    background:rgba(22,19,17,.7);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--hair);
+    font-size:13.5px;white-space:nowrap;box-shadow:0 14px 40px -18px rgba(0,0,0,.9)}
+  .topnav a{text-decoration:none}
+  .topnav .brand{display:grid;place-items:center;width:34px;height:34px;margin-right:4px;border-radius:50%;background:var(--accent);color:var(--black);font-family:var(--display);font-size:15px;letter-spacing:.02em}
+  .topnav .links{display:flex;align-items:center;gap:2px}
+  .topnav .links a{padding:7px 13px;border-radius:999px;color:var(--ink-2);font-weight:520;transition:color .2s,background .25s}
+  .topnav .links a:hover,.topnav .links a.on{color:var(--ink);background:rgba(244,241,234,.1)}
+  .topnav .links .pdf{margin-left:4px;background:var(--cream);color:var(--black);font-weight:650}
+  .topnav .links .pdf:hover{background:#fff;color:var(--black)}
 
   /* ── hero ── */
-  .page{padding-top:0}
-  /* one lockup: the name, then photo + role/proof/contact directly beneath it */
-  .hero{position:relative;min-height:100svh;grid-template-columns:minmax(0,1fr) 200px minmax(0,440px) minmax(0,1fr);grid-template-rows:auto auto;
-    grid-template-areas:"name name name name" ". photo meta .";align-content:center;gap:40px 36px;align-items:center;padding:84px 0 56px}
-  .mast-id{display:contents}
-  #name3d{display:block;position:absolute;top:0;left:50%;width:100vw;height:100%;transform:translateX(-50%);z-index:0;pointer-events:none}
-  .hero .name,.hero-meta,.photo{position:relative;z-index:1}
-  .hero .name{grid-area:name;align-self:center;justify-self:center;text-align:center;font-size:clamp(68px,14.5vw,216px);font-weight:800;font-stretch:75%;
-    letter-spacing:-.045em;line-height:.84;background:var(--spectrum);-webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 1px 0 rgba(130,42,18,.95)) drop-shadow(0 2px 0 rgba(110,30,70,.85)) drop-shadow(0 3px 0 rgba(70,28,110,.75)) drop-shadow(0 4px 0 rgba(30,40,90,.6)) drop-shadow(0 22px 34px rgba(0,0,0,.55));
-    transition:opacity .7s ease}
+  .hero{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr) 190px;grid-template-areas:"id . proof";align-items:end;gap:0 24px;
+    min-height:max(100svh,700px);margin:0 calc(50% - 50vw);padding:120px max(40px,calc(50vw - 580px)) 56px;overflow:hidden}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,9,8,0),var(--paper) 86%)}
+  .giant{position:absolute;z-index:0;top:clamp(78px,10svh,120px);left:0;right:0;text-align:center;white-space:nowrap;user-select:none;
+    font-family:var(--display);font-size:22.3vw;line-height:1;letter-spacing:.01em;
+    background:linear-gradient(180deg,#ff5d2a 8%,#e63f17 42%,#6b1907 82%,rgba(10,9,8,0) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    transition:opacity .6s ease}
+  #word3d{display:block;position:absolute;z-index:0;inset:0;width:100%;height:100%;pointer-events:none}
+  /* once the WebGL word is drawn the HTML one steps aside */
+  html.has-3d .giant{opacity:0!important}
+  .cut{position:absolute;z-index:2;bottom:0;left:57%;height:min(72svh,720px);margin:0;translate:-50% 0;pointer-events:none}
+  .cut::before{content:"";position:absolute;z-index:-1;inset:-4% -6% 16%;background:radial-gradient(closest-side,rgba(242,73,29,.5),rgba(242,73,29,0) 74%);filter:blur(36px)}
+  .cut img{height:100%;width:auto;max-width:none;filter:grayscale(1) contrast(1.1) brightness(1.04);
+    -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 96%);mask-image:linear-gradient(180deg,#000 62%,transparent 96%)}
+  .mast-id{grid-area:id;position:relative;z-index:3;display:block;max-width:600px;text-shadow:0 2px 34px rgba(10,9,8,.6)}
+  .hello{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+  .hello::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(242,73,29,.25)}
+  .hero .name{margin-top:12px;font-family:var(--display);font-weight:400;font-stretch:normal;text-transform:uppercase;font-size:clamp(58px,7.6vw,122px);line-height:.93;letter-spacing:.006em;color:var(--ink)}
   .hero .name .w{display:block}
-  /* once the WebGL name is drawn, the HTML name stays for screen readers only */
-  html.has-3d .hero .name{opacity:0!important}
-  .hero-meta{grid-area:meta}
-  .role{margin-top:0;font-size:clamp(24px,2.3vw,30px);font-weight:650;letter-spacing:-.015em}
-  .proof{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
-  .proof span{white-space:nowrap}
-  .proof b{font-family:var(--mono);font-weight:500;color:var(--ink)}
-  .contact{margin-top:16px;font-size:14.5px}
-  .contact .status{order:-1;flex-basis:100%;font-family:var(--sans);font-size:15.5px;font-weight:550;color:var(--ink)}
-  .contact .pdf{color:#000;background:#f5f5f7;text-decoration:none;border-radius:980px;padding:3px 13px;font-weight:500}
-  .contact .pdf:hover{background:#fff}
-  .photo{grid-area:photo;width:200px;isolation:isolate;padding:6px;border-radius:26px;background:rgba(255,255,255,.06);border:1px solid var(--hair)}
-  .photo::before{content:"";position:absolute;inset:-16px;z-index:-1;border-radius:36px;background:var(--spectrum);filter:blur(40px);opacity:.26}
-  .photo img{border-radius:20px}
+  .hero .name .w:last-child::after{content:".";color:var(--accent)}
+  .role{margin-top:14px;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(25px,2.75vw,44px);line-height:1.02;letter-spacing:.012em;color:var(--accent)}
+  .pitch{margin-top:18px;max-width:23em;font-size:17.5px;line-height:1.5;color:var(--ink)}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;text-shadow:none}
+  .contact{margin-top:22px;gap:4px 20px;font-size:12.5px;color:var(--ink-2)}
+  .contact .status{color:var(--ink)}
+  .proof{grid-area:proof;position:relative;z-index:3;align-self:center;text-align:right}
+  .proof li{padding:15px 0 17px;border-top:1px solid var(--hair)}
+  .proof li:last-child{border-bottom:1px solid var(--hair)}
+  .proof b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(38px,3.7vw,58px);line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+  .proof span{display:block;margin-top:7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;line-height:1.45;text-transform:uppercase;color:var(--ink-2)}
 
-  /* ── intro ── */
-  .intro{border-top:0;padding:16vh 0 11vh}
-  .statement{font-size:clamp(32px,5.4vw,76px);font-weight:650;line-height:1.04;letter-spacing:-.032em;max-width:16em}
-  .lede{margin-top:36px;font-size:20px;line-height:1.55}
-  .open{margin-top:28px}
-  .intro-body{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:64px;align-items:center}
-  .work-photo{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:28px;border:1px solid var(--hair);
-    box-shadow:0 40px 90px -30px rgba(155,92,255,.45),0 20px 60px -30px rgba(255,106,43,.35);margin-top:36px}
-  .work-photo img{width:100%;height:116%;object-fit:cover;margin-top:-8%}
-
-  /* ── companies ── */
-  .logo-rows{display:grid;gap:30px}
-  .logo-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px}
-  .logo-list{display:flex;flex-wrap:wrap;align-items:center;gap:26px 48px}
-  .logo-list li{display:flex;align-items:center;gap:8px}
-  .logo-list li>*{opacity:.74;transition:opacity .25s}
-  .logo-list li:hover>*{opacity:1}
-  .lg{display:block;width:auto;max-width:200px}
-  .f-white{filter:brightness(0) invert(1)}
-  .f-inv{filter:grayscale(1) invert(1)}
-  .f-invc{filter:grayscale(1) invert(1) contrast(2.2) brightness(1.3)}
-  .f-bright{filter:grayscale(1) brightness(2.2)}
-  .lg-word span{font-size:22px;font-weight:700;letter-spacing:-.02em;color:#fff;white-space:nowrap}
-  .blend{mix-blend-mode:screen}
-
-  /* ── network ── */
-  .net{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:780px}
-  .net-frame{aspect-ratio:4/5;overflow:hidden;border-radius:24px;border:1px solid var(--hair);
-    box-shadow:0 30px 70px -30px rgba(155,92,255,.35)}
-  .net-frame img{width:100%;height:112%;object-fit:cover;object-position:50% 30%;margin-top:-6%}
-  @media (min-width:641px){.net-photo:not(.wide) .net-frame{aspect-ratio:1/1}}
-  .net-photo.wide{grid-column:1/-1}
-  .net-photo.wide .net-frame{aspect-ratio:16/10}
-  .net figcaption{margin-top:14px;font-size:15px;line-height:1.45;color:var(--ink-2)}
-  .net figcaption b{display:block;margin-bottom:4px;font-family:var(--mono);font-weight:500;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
-    background:var(--spectrum);-webkit-background-clip:text;background-clip:text;color:transparent}
+  /* ── tape ── */
+  .tape{position:relative;z-index:4;margin:-6px calc(50% - 50vw) 0;padding:15px 0 13px;overflow:hidden;background:var(--accent);color:var(--black);transform:rotate(-1.3deg) scale(1.03)}
+  .tape-track{display:flex;align-items:center;width:max-content;font-family:var(--display);text-transform:uppercase;font-size:clamp(22px,2.5vw,34px);line-height:1;letter-spacing:.02em;animation:slide 38s linear infinite}
+  .tape-track span{padding:0 26px}
+  .tape-track i{flex:none;width:11px;height:11px;background:var(--black);transform:rotate(45deg)}
+  @keyframes slide{to{transform:translateX(-50%)}}
 
   /* ── sections ── */
-  .sec{border-top:1px solid var(--hair);padding:36px 0 72px;scroll-margin-top:60px}
-  .sec>h2{font-size:12.5px;align-self:start}
-  .stats{gap:16px}
-  .src{text-wrap:balance}
-  .stats>div{border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:22px 22px 20px;
-    background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015))}
-  .stats dt{font-size:clamp(28px,3.1vw,44px);background-size:420% 100%;white-space:nowrap}
-  .stats>div:nth-child(1) dt{background-position:0% 0}
-  .stats>div:nth-child(2) dt{background-position:22% 0}
-  .stats>div:nth-child(3) dt{background-position:44% 0}
-  .stats>div:nth-child(4) dt{background-position:66% 0}
-  .stats>div:nth-child(5) dt{background-position:88% 0}
-  .stats>div:nth-child(6) dt{background-position:100% 0}
-  /* the reply rate is the headline: a wider lead tile with a bigger number */
-  @media (min-width:861px){
-    .stats{grid-template-columns:repeat(6,minmax(0,1fr))}
-    .stats>div{grid-column:span 2}
-    .stats>div:nth-child(5),.stats>div:nth-child(6){grid-column:span 3}
-    .stats>div:nth-child(1){grid-column:1/-1;display:flex;align-items:center;gap:40px}
-    .stats>div:nth-child(1) dt{font-size:clamp(56px,6.4vw,92px);background-size:200% 100%;flex:none}
-    .stats>div:nth-child(1) dd{margin-top:0;font-size:18px;max-width:30em}
-  }
+  .sec,.intro{position:relative;display:block;border-top:0;padding:132px 0 36px;scroll-margin-top:40px}
+  .sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:22px 56px;align-items:end;margin-bottom:54px}
+  .sh h2,.sh .kick{grid-column:1/-1}
+  .sh-note{padding-bottom:12px;font-size:17px;line-height:1.5;color:var(--ink-2)}
 
-  /* ── AI stack ── */
-  .print-only{display:none}
-  .stack-flow{font-size:clamp(22px,2.6vw,34px);font-weight:620;line-height:1.2;letter-spacing:-.022em;max-width:24em;text-wrap:balance}
-  .stack-flow em{font-style:normal;background:var(--spectrum);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .tools{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:30px}
-  .tools li{grid-column:span 2}
+  /* ── about ── */
+  .intro-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:84px;align-items:start}
+  .statement{max-width:none;font-size:clamp(25px,2.7vw,38px);font-weight:620;line-height:1.14;letter-spacing:-.024em;text-wrap:pretty}
+  .lede{margin-top:28px;font-size:18.5px;line-height:1.58;max-width:36em}
+  .open{margin-top:26px;font-size:12.5px;line-height:1.9}
+  .work-photo{position:relative;margin:6px 26px 0 0}
+  .work-photo::before{content:"";position:absolute;z-index:0;inset:20px -20px -20px 20px;border:2px solid var(--accent);border-radius:4px}
+  .work-photo .frame{position:relative;z-index:1;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:var(--card)}
+  .work-photo img{width:100%;height:114%;object-fit:cover;margin-top:-7%;filter:grayscale(.35) contrast(1.05)}
+  .note{position:absolute;z-index:2;left:-64px;bottom:-54px;width:292px;padding:22px 24px 18px;background:var(--accent);color:var(--black);transform:rotate(-4deg);box-shadow:0 26px 50px -20px rgba(0,0,0,.85)}
+  .note p{font-family:var(--display);text-transform:uppercase;font-size:26px;line-height:1.06;letter-spacing:.01em}
+  .note p span{display:block}
+  .note cite{display:block;margin-top:14px;font-style:normal;font-weight:650;font-size:14.5px}
+
+  /* ── companies & tools ── */
+  .logo-rows{display:grid;grid-template-columns:minmax(0,1fr);gap:44px}
+  .logo-row{min-width:0}
+  .logo-label{margin-bottom:16px;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:14px}
+  .tile{display:flex;align-items:center;justify-content:center;gap:12px;height:108px;min-width:0;padding:0 22px;border-radius:14px;transition:transform .45s var(--out),box-shadow .45s}
+  .tile:hover{transform:translateY(-6px) rotate(-1.2deg);box-shadow:0 26px 44px -22px rgba(242,73,29,.55)}
+  .tile img{flex:0 1 auto;width:auto;min-width:0;max-width:100%;object-fit:contain}
+  .tile span{font-size:19.5px;font-weight:720;letter-spacing:-.02em;white-space:nowrap}
+  .t-light{background:var(--cream);color:var(--black)}
+  .t-dark{background:#161412;border:1px solid var(--hair);color:var(--ink)}
+  .t-hertz{background:#ffd100}
+  .blend{mix-blend-mode:lighten}
+  .dock{margin:0 calc(50% - 50vw);padding:7px 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+  .dock-track{display:flex;width:max-content;animation:slide 80s linear infinite}
+  .dock.rev .dock-track{animation-direction:reverse;animation-duration:74s}
+  .dock:hover .dock-track{animation-play-state:paused}
+  .app{display:flex;align-items:center;gap:12px;margin-right:12px;padding:9px 20px 9px 9px;border-radius:16px;background:#161412;border:1px solid var(--hair);white-space:nowrap;transition:border-color .3s,transform .4s var(--out)}
+  .app:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .app .ico{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--cream)}
+  .app .ico img{width:26px;height:26px}
+  .app b{font-size:15.5px;font-weight:620;letter-spacing:-.01em}
+
+  /* ── results ── */
+  .stats{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+  .stats>div{grid-column:span 2;padding:28px 26px 24px;border:1px solid var(--hair);border-radius:14px;background:var(--card)}
+  .stats dt{font-family:var(--display);font-weight:400;font-size:clamp(46px,5.2vw,80px);line-height:1;letter-spacing:.006em;color:var(--ink);white-space:nowrap}
+  .stats dd{margin-top:14px;font-size:15.5px;line-height:1.45}
+  .src{margin-top:12px;text-wrap:balance}
+  .stats>div:nth-child(5),.stats>div:nth-child(6){grid-column:span 3}
+  /* the reply rate is the headline: one solid vermilion slab */
+  .stats>div:nth-child(1){grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:52px;padding:26px 40px 22px;background:var(--accent);border-color:var(--accent)}
+  .stats>div:nth-child(1) dt{font-size:clamp(110px,15vw,224px);line-height:.95;color:var(--black)}
+  .stats>div:nth-child(1) dd{margin-top:0;max-width:22em;font-size:22px;font-weight:620;line-height:1.25;letter-spacing:-.012em;color:var(--black)}
+  .stats>div:nth-child(1) .src{color:rgba(10,9,8,.74);font-weight:500}
+  .stats>div:nth-child(1) .src::before{color:var(--black)}
+
+  /* ── selected work ── */
+  .work{gap:14px;counter-reset:w}
+  .work article{counter-increment:w;position:relative;overflow:hidden;padding:26px 30px 32px;border:1px solid var(--hair);border-radius:14px;background:var(--card)}
+  .work article::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+    background:radial-gradient(460px circle at var(--mx,50%) var(--my,0%),rgba(242,73,29,.16),transparent 62%)}
+  .work article:hover::before{opacity:1}
+  .work article:first-child{grid-column:1/-1}
+  .kind{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-size:11.5px;letter-spacing:.14em;color:var(--ink-2)}
+  .kind::before{content:counter(w,decimal-leading-zero);font-family:var(--display);font-size:46px;line-height:.9;letter-spacing:.01em;color:var(--accent)}
+  .work h3{margin:22px 0 12px;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(28px,2.7vw,40px);line-height:1.02;letter-spacing:.012em}
+  .work p:not(.kind){font-size:16px;line-height:1.55;max-width:44em}
+  .work article:first-child h3{font-size:clamp(34px,4.4vw,64px)}
+  .work article:first-child p:not(.kind){font-size:18px}
+
+  /* ── how I work ── */
+  .how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:72px;align-items:center}
+  .rules{counter-reset:r;border-top:1px solid var(--hair)}
+  .rules li{counter-increment:r;display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 12px;padding:22px 0 24px;border-bottom:1px solid var(--hair)}
+  .rules li::before{content:counter(r,decimal-leading-zero);grid-row:1/3;font-family:var(--display);font-size:34px;line-height:1;color:var(--accent)}
+  .rules b{font-size:21px;font-weight:680;letter-spacing:-.015em}
+  .rules p{font-size:16px;color:var(--ink-2);max-width:36em}
+  .side-cut{position:relative;margin:0;align-self:end}
+  .side-cut::before{content:"";position:absolute;z-index:0;left:4%;right:4%;top:9%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 35%,#f2491d,#8f2408 80%)}
+  .side-cut img{position:relative;z-index:1;width:100%;filter:grayscale(1) contrast(1.1);-webkit-mask-image:linear-gradient(180deg,#000 66%,transparent 96%);mask-image:linear-gradient(180deg,#000 66%,transparent 96%)}
+  .stack-flow{margin-top:84px;max-width:26em;font-size:clamp(23px,2.6vw,36px);font-weight:640;line-height:1.16;letter-spacing:-.024em;text-wrap:balance}
+  .stack-flow em{font-style:normal;color:var(--accent)}
+  .tools{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:34px}
+  .tools li{grid-column:span 2;padding:22px 24px 26px;border:1px solid var(--hair);border-radius:14px;background:var(--card)}
   .tools li:nth-child(4),.tools li:nth-child(5){grid-column:span 3}
-  .tools li{border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:22px 22px 24px;
-    background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015))}
-  .tools b{display:block;font-size:21px;font-weight:650;letter-spacing:-.015em}
-  .tools .job{display:block;margin-top:6px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
-    background:var(--spectrum);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tools .ico{display:inline-grid;place-items:center;width:42px;height:42px;margin-bottom:16px;border-radius:11px;background:var(--cream);color:var(--black);font-family:var(--display);font-size:17px}
+  .tools .ico+.ico{margin-left:6px}
+  .tools .ico img{width:24px;height:24px}
+  .tools b{display:block;font-size:21px;font-weight:680;letter-spacing:-.015em}
+  .tools .does{display:block;margin-top:6px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
   .tools p{margin-top:10px;font-size:15px;line-height:1.5;color:var(--ink-2)}
 
-  .work{gap:18px}
-  .work article{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:24px 26px 28px;
-    background:linear-gradient(180deg,#141417,#0b0b0d)}
-  .work article::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
-    background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.08),transparent 60%)}
-  .work article:hover::before{opacity:1}
-  .work h3{font-size:23px;margin:8px 0 10px}
+  /* ── the record ── */
+  .jobs{border-top:1px solid var(--hair)}
+  .job,.job+.job{margin-top:0;padding:30px 0 34px;border-top:0;border-bottom:1px solid var(--hair)}
+  .job h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,3.2vw,46px);line-height:1;letter-spacing:.012em}
+  .job>.row:first-child{margin-bottom:10px}
+  .when{font-size:12.5px;letter-spacing:.06em;color:var(--ink-3)}
+  .title{font-size:18px;font-weight:640;color:var(--ink)}
+  .job ul{margin-top:8px;max-width:52em}
+  .job li{font-size:16.5px;line-height:1.5}
+  .job li::before{color:var(--accent)}
+  .job ul+.row{margin-top:20px}
+  .results{margin-top:20px;padding:14px 18px;border-left:2px solid var(--accent);background:var(--card);font-size:16.5px;color:var(--ink)}
+  .results b{font-size:11px;letter-spacing:.14em}
 
-  .job+.job{border-top-color:rgba(255,255,255,.1)}
-  .foot{border-top:1px solid var(--hair)}
+  /* ── skills & education ── */
+  .skills{gap:14px}
+  .skills>div{padding:24px 24px 26px;border:1px solid var(--hair);border-radius:14px;background:var(--card)}
+  .skills h3{margin-bottom:14px;font-family:var(--display);font-weight:400;font-size:25px;letter-spacing:.015em;color:var(--ink)}
+  .skills p{font-size:15.5px;line-height:1.55}
+  .skills p+p{margin-top:14px}
+  .lvl{margin-bottom:4px;font-size:10.5px;letter-spacing:.14em;color:var(--accent)}
+  .also{padding:18px 24px;border:1px solid var(--hair);border-radius:14px}
+  .also .lvl{display:block}
+  .edu{font-size:21px;line-height:1.35}
+  .edu b{font-weight:700}
+  .certs{margin-top:24px;gap:0 48px;font-size:16px}
+  .certs li{padding:12px 0;border-top:1px solid var(--hair);color:var(--ink)}
+  .issued{margin-top:16px;letter-spacing:.1em}
+
+  /* ── network ── */
+  .net{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:14px}
+  .net-frame{aspect-ratio:4/5;overflow:hidden;border-radius:14px;border:1px solid var(--hair);background:var(--card)}
+  .net-photo.wide .net-frame{aspect-ratio:auto;height:100%}
+  .net-photo{display:flex;flex-direction:column}
+  .net-photo .net-frame{flex:1}
+  .net-frame img{width:100%;height:112%;object-fit:cover;object-position:50% 30%;margin-top:-6%;filter:grayscale(.3) contrast(1.04);transition:filter .5s}
+  .net-photo:hover img{filter:none}
+  .net figcaption{margin-top:14px;font-size:15px;line-height:1.45;color:var(--ink-2)}
+  .net figcaption b{display:block;margin-bottom:4px;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+
+  /* ── contact ── */
+  .contact-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:64px;align-items:start}
+  .contact-body .side-cut{margin-top:-230px}
+  .contact-body .lede{margin-top:0;font-size:21px;color:var(--ink);max-width:26em}
+  .mail{display:inline-block;margin-top:26px;font-family:var(--display);font-size:clamp(22px,3.1vw,46px);letter-spacing:.012em;line-height:1.1;text-transform:uppercase;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:8px;overflow-wrap:anywhere}
+  .mail:hover{color:var(--accent)}
+  .where{margin-top:26px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+
+  .foot{margin-top:72px;padding:22px 0 40px;border-top:1px solid var(--hair);font-size:12px}
+  .foot .built{flex-basis:100%;max-width:64em;line-height:1.6}
+
+  /* ── agents: the cursors that assemble the page (js/agents.js) ── */
+  .agents{position:absolute;z-index:45;top:0;left:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+  .ag{position:absolute;top:0;left:0;display:flex;align-items:flex-start;opacity:0;will-change:transform}
+  .ag svg{flex:none;width:17px;height:17px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+  .chip{display:inline-flex;align-items:center;gap:6px;margin:13px 0 0 -3px;padding:4px 9px 4px 6px;border-radius:7px;background:var(--c);color:#0a0908;
+    font-family:var(--mono);font-size:11.5px;font-weight:500;line-height:1.3;white-space:nowrap;box-shadow:0 8px 18px -8px rgba(0,0,0,.8)}
+  .chip i{position:relative;flex:none;width:15px;height:11px;border-radius:3.5px;background:#0a0908}
+  .chip i::before,.chip i::after{content:"";position:absolute;top:3.5px;width:3px;height:3px;border-radius:50%;background:var(--c)}
+  .chip i::before{left:3px}.chip i::after{right:3px}
+  .abox{position:absolute;top:0;left:0;opacity:0;border:1px solid var(--c);border-radius:2px;background:color-mix(in srgb,var(--c) 7%,transparent)}
+  .abox i{position:absolute;width:7px;height:7px;background:#f4f1ea;border:1px solid var(--c)}
+  .abox i:nth-of-type(1){left:-4px;top:-4px}.abox i:nth-of-type(2){right:-4px;top:-4px}.abox i:nth-of-type(3){left:-4px;bottom:-4px}.abox i:nth-of-type(4){right:-4px;bottom:-4px}
+  .abox b{position:absolute;left:-1px;bottom:100%;height:20px;padding:0 8px;border-radius:3px 3px 0 0;background:var(--c);color:#0a0908;font:500 10.5px/20px var(--mono);letter-spacing:.02em;white-space:nowrap}
+  .you{position:fixed;z-index:46;top:0;left:0;opacity:0;pointer-events:none;will-change:transform}
+  .you .chip{margin:18px 0 0 14px;--c:#f4f1ea}
+  .ch{white-space:pre}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+  /* ── first paint, before js/main.js takes over (js/boot.js sets .js-intro) ── */
+  html.js-intro .hero .hello,html.js-intro .hero .name .w,html.js-intro .hero .role,html.js-intro .pitch,html.js-intro .hero .cta,html.js-intro .hero .contact,
+  html.js-intro .cut,html.js-intro .proof li,html.js-intro .giant,html.js-intro .topnav{opacity:0;animation:failsafe .4s 5s forwards}
+  @keyframes failsafe{to{opacity:1}}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+}
+@media screen and (prefers-reduced-motion:reduce){
+  .tape-track,.dock-track{animation:none}
+  .dock{overflow-x:auto}
 }
 @media screen and (prefers-reduced-transparency:reduce){
-  .topnav{background:#0c0c0e;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .topnav{background:#161311;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 
 /* ── narrow screens ───────────────────────────────────── */
+@media screen and (max-width:1080px){
+  .hero{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);grid-template-areas:"id ." "proof proof";align-items:end;row-gap:28px}
+  .cut{left:auto;right:-3%;translate:none;height:min(56svh,560px)}
+  .proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px;text-align:left;align-self:end}
+  .proof li,.proof li:last-child{border-bottom:0}
+  .net{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .net-photo.wide{grid-column:1/-1}
+  .net-photo.wide .net-frame{aspect-ratio:16/10;height:auto}
+}
 @media screen and (max-width:860px){
-  .sec{grid-template-columns:minmax(0,1fr)}
-  .intro-body{grid-template-columns:minmax(0,1fr) 260px;gap:36px}
-  .sec>h2{margin-bottom:16px}
+  .sec,.intro{padding-top:96px}
+  .sh{grid-template-columns:minmax(0,1fr);margin-bottom:40px}
+  .intro-body,.how,.contact-body{grid-template-columns:minmax(0,1fr);gap:64px}
+  .work-photo{max-width:380px;margin-left:44px}
+  .note{left:-44px}
+  .side-cut,.contact-body .side-cut{max-width:320px;margin:0 auto}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats>div,.stats>div:nth-child(5){grid-column:auto}
   .stats>div:nth-child(1),.stats>div:nth-child(6){grid-column:1/-1}
-  .stats>div:nth-child(1) dt{font-size:56px;background-size:200% 100%}
+  .stats>div:nth-child(1){grid-template-columns:minmax(0,1fr);gap:10px;padding:24px 26px}
   .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tools li,.tools li:nth-child(4),.tools li:nth-child(5){grid-column:auto}
   .tools li:last-child:nth-child(odd){grid-column:1/-1}
   .skills{grid-template-columns:minmax(0,1fr)}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile{height:92px;padding:0 18px}
 }
 @media screen and (max-width:640px){
-  .page{padding:24px 16px 48px}
-  .hero{min-height:auto;grid-template-columns:116px minmax(0,1fr);grid-template-areas:"name name" "photo meta";gap:28px 16px;align-items:start;padding:76px 0 36px}
-  .hero .name{font-size:clamp(60px,24vw,112px)}
-  .photo{width:116px;padding:4px;border-radius:18px}
-  .photo img{border-radius:14px}
-  .role{font-size:22px;line-height:1.2}
-  .proof{flex-direction:column;gap:3px;font-size:14px;margin-top:10px}
-  .proof span{white-space:normal}
-  .sec{padding:28px 0 44px}
-  .contact{flex-direction:column;gap:6px;font-size:13px}
-  .contact .status{font-size:14.5px}
+  .page{padding:0 18px}
+  .topnav{top:10px;font-size:13px}
+  .topnav .hide-sm{display:none}
+  .topnav .links a{padding:7px 11px}
+  /* phone hero: the word, the figure over it, then the name over the figure’s fade */
+  .hero{display:flex;flex-direction:column;min-height:0;padding:0 18px 36px}
+  .hero::after{display:none}
+  .giant{position:relative;order:0;top:auto;padding-top:74px;font-size:21.4vw}
+  #word3d{height:auto;aspect-ratio:1/.6;inset:0 0 auto 0}
+  .cut{position:relative;order:1;left:auto;right:auto;align-self:center;width:min(86vw,380px);height:auto;margin:-11vw 0 0;translate:none}
+  .cut img{width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 56%,transparent 95%);mask-image:linear-gradient(180deg,#000 56%,transparent 95%)}
+  .mast-id{order:2;margin-top:-20vw;max-width:none}
+  .proof{order:3}
+  .hero .name{font-size:clamp(56px,18.5vw,92px)}
+  .role{font-size:clamp(24px,7.4vw,34px)}
+  .pitch{font-size:16.5px}
+  .btn{height:48px;padding:0 20px}
+  .contact{flex-direction:column;gap:5px}
   .contact .d-only{display:none}
   .contact .m-only{display:inline}
-  .contact .pdf{align-self:flex-start}
-  .topnav .hide-sm{display:none}
-  .topnav .links{gap:16px}
-  .intro{padding:10vh 0 8vh}
-  .intro-body{grid-template-columns:minmax(0,1fr);gap:0}
-  .work-photo{max-width:420px;border-radius:22px}
-  .logo-list{gap:22px 32px}
-  .logo-list li{zoom:.86}
-  .net{max-width:420px;gap:28px 12px}
-  .net-frame{border-radius:18px}
-  .net figcaption{font-size:13.5px}
-  .work{grid-template-columns:minmax(0,1fr)}
-  .tools{gap:10px;margin-top:22px}
-  .tools li{padding:14px 14px 16px;border-radius:16px}
-  .tools b{font-size:17px}
-  .tools .job{font-size:10px;letter-spacing:.05em}
-  .tools p{margin-top:8px;font-size:13px;line-height:1.45}
-  .stack-flow{font-size:22px}
-  .stats>div{padding:16px 14px}
-  .stats dt{font-size:25px}
-  .certs{grid-template-columns:minmax(0,1fr)}
-  .row{flex-wrap:wrap;gap:2px 16px}
+  .proof{margin-top:30px;gap:0 14px}
+  .proof b{font-size:34px}
+  .proof span{font-size:9.5px;letter-spacing:.08em}
+  .sec,.intro{padding:80px 0 20px}
+  .big{font-size:clamp(46px,14.6vw,84px)}
+  .big.sm{font-size:clamp(36px,10.6vw,60px)}
+  .statement{font-size:24px}
   .lede{font-size:17px}
+  .work-photo{margin-left:34px;margin-right:20px}
+  .note{left:-34px;bottom:-44px;width:236px;padding:18px 18px 14px}
+  .note p{font-size:21px}
+  .logo-rows{gap:34px}
+  .tile{height:78px;padding:0 12px}
+  .tile img{max-width:128px;max-height:38px}
+  .tile span{font-size:16px}
+  .app{padding:7px 16px 7px 7px}
+  .app .ico{width:40px;height:40px}
+  .stats{gap:10px}
+  .stats>div{padding:20px 16px 18px}
+  .stats dt{font-size:40px}
+  .stats>div:nth-child(1) dt{font-size:34vw}
+  .stats>div:nth-child(1) dd{font-size:18px}
+  .work{grid-template-columns:minmax(0,1fr);gap:10px}
+  .work article{padding:22px 20px 26px}
+  .rules li{grid-template-columns:48px minmax(0,1fr)}
+  .rules b{font-size:19px}
+  .stack-flow{margin-top:56px}
+  .tools{gap:10px}
+  .tools li{padding:16px 16px 20px}
+  .tools b{font-size:18px}
+  .tools p{font-size:14px}
+  .row{flex-wrap:wrap;gap:2px 16px}
+  .job{padding:24px 0 26px}
+  .certs{grid-template-columns:minmax(0,1fr)}
+  .edu{font-size:18px}
+  .net{gap:10px}
+  .net figcaption{font-size:13.5px}
+  .contact-body .lede{font-size:18px}
+  .foot{margin-top:48px}
 }
 
 /* ── print: exactly two Letter pages ──────────────────── */
@@ -339,11 +498,11 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
   html,body{background:#fff}
   body{font-size:8.9pt;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .page{max-width:none;padding:0}
-  .screen-only{display:none!important}
+  .screen-only,.agents,.you{display:none!important}
   a{text-decoration:none}
   /* backstop: whatever motion left behind, paper shows the final state */
   .page *{opacity:1!important}
-  .hero-meta,.photo,.name,.stats>div,.work article,[data-reveal]{transform:none!important}
+  .hero-meta,.photo,.name,.name .w,.stats>div,.work article,[data-b]{transform:none!important;clip-path:none!important}
 
   .mast{grid-template-columns:minmax(0,1fr) 1.02in;gap:.3in;padding-bottom:10pt}
   .name{font-size:36pt}
@@ -356,7 +515,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
   .open{margin-top:7pt;font-size:7.5pt}
 
   .sec{grid-template-columns:.95in minmax(0,1fr);column-gap:.2in;padding:8pt 0 11pt}
-  .sec>h2{font-size:7.2pt;padding-top:2pt}
+  .sec h2{font-size:7.2pt;padding-top:2pt}
 
   .stats{gap:7pt 16pt}
   .stats>div{padding-top:5pt}
@@ -371,7 +530,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
   .work p:not(.kind){font-size:8.6pt}
 
   #experience{break-before:page}
-  .job+.job{margin-top:5pt;padding-top:4pt}
+  .job+.job{margin-top:4pt;padding-top:3.5pt}
   .job h3{font-size:11pt}
   .when{font-size:7.8pt}
   .title{font-size:9.2pt}
@@ -396,7 +555,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
   .issued{margin-top:4pt;font-size:6.6pt}
 
   .foot{display:none}
-  #experience,#skills,#education{padding:6pt 0 7pt}
+  #experience,#skills,#education{padding:5pt 0 6pt}
   .stats>div,.work article,.job,.skills>div{break-inside:avoid}
 }
 </style>
@@ -404,12 +563,13 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
 <body>
 <a class="skip screen-only" href="#main">Skip to content</a>
 <nav class="topnav" aria-label="Sections">
-  <a class="brand" href="#top">Devondre Woodard</a>
+  <a class="brand" href="#top" aria-label="Devondre Woodard, back to top">DW</a>
   <div class="links">
-    <a class="hide-sm" href="#results">Results</a>
     <a href="#work">Work</a>
-    <a href="#experience">Experience</a>
-    <a class="hide-sm" href="#skills">Skills</a>
+    <a class="hide-sm" href="#results">Results</a>
+    <a href="#main">About</a>
+    <a class="hide-sm" href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
     <a class="pdf" href="Devondre_Woodard_Portfolio.pdf" download aria-label="Download résumé PDF">PDF</a>
   </div>
 </nav>
@@ -417,148 +577,283 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
 <div class="page">
 
 <header class="mast hero" id="top">
-  <canvas id="name3d" aria-hidden="true"></canvas>
+  <canvas id="word3d" aria-hidden="true"></canvas>
+  <p class="giant screen-only" aria-hidden="true">PORTFOLIO</p>
   <div class="mast-id">
+    <p class="hello screen-only">Hello, I’m</p>
     <h1 class="name"><span class="w">Devondre </span><span class="w">Woodard</span></h1>
     <div class="hero-meta">
-      <p class="role">AI Automation &amp; GTM Engineer</p>
-      <p class="proof screen-only"><span><b>17%</b> cold-outreach reply rate</span><span><b>$0.65</b> per Meta conversation</span><span><b>110%</b> of quota at Intuit</span></p>
+      <p class="role">AI Automation <br class="screen-only">&amp; GTM Engineer</p>
+      <p class="pitch screen-only">I build AI agents, outbound pipelines and ad campaigns with Claude Code, then test them like the QA engineer I started as.</p>
+      <p class="cta screen-only"><a class="btn hot" href="#work" data-magnet><span>View work</span><span class="ar" aria-hidden="true">↗</span></a><a class="btn ghost" href="Devondre_Woodard_Portfolio.pdf" download data-magnet><span>Download PDF</span></a></p>
       <ul class="contact">
         <li><a href="mailto:Devondre.M.Woodard@gmail.com">Devondre.M.Woodard@gmail.com</a></li>
         <li><a href="https://www.linkedin.com/in/devondre-woodard-610952266"><span class="d-only">linkedin.com/in/devondre-woodard-610952266</span><span class="m-only">LinkedIn profile</span></a></li>
         <li class="print-only"><a href="https://devondrewoodard-web.github.io/devondre-woodard/">devondrewoodard-web.github.io/devondre-woodard</a></li>
         <li class="status">Remote · U.S. citizen</li>
-        <li class="screen-only"><a class="pdf" href="Devondre_Woodard_Portfolio.pdf" download>Download PDF</a></li>
       </ul>
     </div>
   </div>
-  <figure class="photo">
+  <figure class="photo print-only">
     <img src="dre-host.jpg" width="600" height="750" alt="Devondre Woodard in a pinstripe suit, hosting on the microphone">
   </figure>
+  <figure class="cut screen-only">
+    <img src="img/dre-hero-860.webp" srcset="img/dre-hero-520.webp 540w, img/dre-hero-860.webp 874w" sizes="(max-width:640px) 84vw, 42vw" width="874" height="842" alt="Devondre Woodard smiling, in a black blazer and white shirt" fetchpriority="high">
+  </figure>
+  <ul class="proof screen-only">
+    <li><b data-count>17%</b><span>cold-outreach reply rate</span></li>
+    <li><b data-count>$0.65</b><span>per Meta conversation</span></li>
+    <li><b data-count>110%</b><span>of quota at Intuit</span></li>
+  </ul>
 </header>
 
-<section class="intro" id="main" tabindex="-1" aria-label="About">
-  <p class="statement">I build systems that find buyers, start conversations and report what really happened — and I test them like the QA engineer I started as.</p>
+<div class="tape screen-only" aria-hidden="true">
+  <div class="tape-track">
+    <span>AI automation</span><i></i><span>GTM engineering</span><i></i><span>Outbound pipelines</span><i></i><span>Messaging agents</span><i></i><span>Paid acquisition</span><i></i><span>QA testing</span><i></i>
+    <span>AI automation</span><i></i><span>GTM engineering</span><i></i><span>Outbound pipelines</span><i></i><span>Messaging agents</span><i></i><span>Paid acquisition</span><i></i><span>QA testing</span><i></i>
+    <span>AI automation</span><i></i><span>GTM engineering</span><i></i><span>Outbound pipelines</span><i></i><span>Messaging agents</span><i></i><span>Paid acquisition</span><i></i><span>QA testing</span><i></i>
+    <span>AI automation</span><i></i><span>GTM engineering</span><i></i><span>Outbound pipelines</span><i></i><span>Messaging agents</span><i></i><span>Paid acquisition</span><i></i><span>QA testing</span><i></i>
+  </div>
+</div>
+
+<section class="intro" id="main" tabindex="-1" aria-label="About" data-build>
+  <div class="sh screen-only">
+    <p class="kick">About</p>
+    <p class="big"><span class="l">AI builds it.</span><span class="l hot">QA proves it.</span></p>
+  </div>
   <div class="intro-body">
   <div class="intro-text">
-  <p class="lede">Since April 2026 I’ve run growth and automation at InterVision Media, a media and marketing studio: paid acquisition, outbound prospecting, ticketing integrations and the always-on services behind them, built by directing Claude Code. Since October I’ve also reviewed AI model output on contract for Mercor. Before that, two years at Intuit QuickBooks, where I was promoted from Sales Consultant to Account Executive and then moved into QA, and QA engineering at Hertz.</p>
-  <p class="open"><span>Open to</span>GTM&nbsp;Engineer&nbsp;· AI&nbsp;Solutions&nbsp;&amp;&nbsp;Implementation&nbsp;· AI&nbsp;Automation&nbsp;· Growth&nbsp;&amp;&nbsp;MarTech&nbsp;· AI&#8209;enabled&nbsp;QA&nbsp;· Solutions&nbsp;Engineer</p>
+  <p class="statement" data-b>I build systems that find buyers, start conversations and report what really happened — and I test them like the QA engineer I started as.</p>
+  <p class="lede" data-b>Since April 2026 I’ve run growth and automation at InterVision Media, a media and marketing studio: paid acquisition, outbound prospecting, <span class="screen-only">messaging agents, </span>ticketing integrations and the always-on services behind them, built by directing Claude Code. Since October I’ve also reviewed AI model output on contract for Mercor. Before that, two years at Intuit QuickBooks, where I was promoted from Sales Consultant to Account Executive and then moved into QA, and QA engineering at Hertz.</p>
+  <p class="open" data-b><span>Open to</span>GTM&nbsp;Engineer&nbsp;· AI&nbsp;Solutions&nbsp;&amp;&nbsp;Implementation&nbsp;· AI&nbsp;Automation&nbsp;· Growth&nbsp;&amp;&nbsp;MarTech&nbsp;· AI&#8209;enabled&nbsp;QA&nbsp;· Solutions&nbsp;Engineer</p>
   </div>
-  <figure class="work-photo screen-only">
-    <img src="dre-at-work.jpg" width="720" height="900" loading="lazy" alt="Devondre Woodard working at his computer setup">
+  <figure class="work-photo screen-only" data-b>
+    <div class="frame"><img src="dre-at-work.jpg" width="720" height="900" loading="lazy" alt="Devondre Woodard working at his computer setup"></div>
+    <blockquote class="note"><p><span>AI does the work.</span> <span>Code checks it.</span> <span>A person approves it.</span></p><cite>— Dre</cite></blockquote>
   </figure>
   </div>
 </section>
 
-<section class="sec logos screen-only" id="companies" aria-label="Companies">
-  <h2>Companies</h2>
+<section class="sec logos screen-only" id="companies" aria-label="Companies and tools" data-build>
+  <div class="sh">
+    <h2>Companies &amp; tools</h2>
+    <p class="big"><span class="l">Worked with.</span><span class="l hot">Built with.</span></p>
+  </div>
   <div class="logo-rows">
-    <div class="logo-row">
+    <div class="logo-row" data-b>
       <p class="logo-label">Worked at</p>
-      <ul class="logo-list">
-        <li><img class="lg f-inv" style="height:34px" loading="lazy" src="logos/intuit-quickbooks.svg" alt="Intuit QuickBooks"></li>
-        <li><img class="lg f-white" style="height:26px" loading="lazy" src="logos/hertz.svg" alt="Hertz"></li>
-        <li class="lg-word"><img class="lg f-bright" style="height:24px" loading="lazy" src="logos/mercor.svg" alt="Mercor"><span aria-hidden="true">Mercor</span></li>
-        <li class="lg-word"><img class="lg f-bright blend" style="height:36px" loading="lazy" src="logos/intervision-emblem.png" alt="InterVision Media"><span aria-hidden="true">InterVision Media</span></li>
+      <ul class="tiles">
+        <li class="tile t-light"><img style="height:36px" loading="lazy" src="logos/intuit-quickbooks.svg" alt="Intuit QuickBooks"></li>
+        <li class="tile t-hertz"><img style="height:30px" loading="lazy" src="logos/hertz.svg" alt="Hertz"></li>
+        <li class="tile t-light"><img style="height:30px" loading="lazy" src="logos/mercor.svg" alt=""><span>Mercor</span></li>
+        <li class="tile t-dark"><img class="blend" style="height:48px" loading="lazy" src="logos/intervision-emblem.png" alt=""><span>InterVision Media</span></li>
       </ul>
     </div>
-    <div class="logo-row">
+    <div class="logo-row" data-b>
       <p class="logo-label">Clients &amp; partners</p>
-      <ul class="logo-list">
-        <li><img class="lg f-white" style="height:42px" loading="lazy" src="logos/leopard.png" alt="Leopard Beach Resort &amp; Spa"></li>
-        <li><img class="lg f-white" style="height:50px" loading="lazy" src="logos/shitaye.svg" alt="Shitaye Suite Hotel"></li>
-        <li><img class="lg f-white" style="height:32px" loading="lazy" src="logos/unity.png" alt="Unity Microfinance"></li>
-        <li class="lg-word"><img class="lg f-invc blend" style="height:34px" loading="lazy" src="logos/easy-equb.png" alt="Easy Equb"><span aria-hidden="true">Easy Equb</span></li>
-        <li><img class="lg f-white" style="height:26px" loading="lazy" src="logos/reportage.svg" alt="Reportage Towers"></li>
+      <ul class="tiles">
+        <li class="tile t-dark"><img style="height:50px" loading="lazy" src="logos/leopard.png" alt="Leopard Beach Resort &amp; Spa"></li>
+        <li class="tile t-light"><img style="height:62px" loading="lazy" src="logos/shitaye.svg" alt="Shitaye Suite Hotel"></li>
+        <li class="tile t-light"><img style="height:42px" loading="lazy" src="logos/unity.png" alt="Unity Microfinance"></li>
+        <li class="tile t-light"><img style="height:44px" loading="lazy" src="logos/easy-equb.png" alt=""><span>Easy Equb</span></li>
+        <li class="tile t-dark"><img style="height:28px" loading="lazy" src="logos/reportage.svg" alt="Reportage Towers"></li>
       </ul>
+    </div>
+    <div class="logo-row" data-b>
+      <p class="logo-label">Software I build with</p>
+      <div class="dock">
+        <ul class="dock-track">
+        <li class="app"><span class="ico"><img src="logos/tools/claude.svg" width="26" height="26" loading="lazy" alt=""></span><b>Claude</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/openai.svg" width="26" height="26" loading="lazy" alt=""></span><b>Codex</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/googlegemini.svg" width="26" height="26" loading="lazy" alt=""></span><b>Gemini</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/meta.svg" width="26" height="26" loading="lazy" alt=""></span><b>Meta Ads</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/salesforce.svg" width="26" height="26" loading="lazy" alt=""></span><b>Salesforce</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/n8n.svg" width="26" height="26" loading="lazy" alt=""></span><b>n8n</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/whatsapp.svg" width="26" height="26" loading="lazy" alt=""></span><b>WhatsApp</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/telegram.svg" width="26" height="26" loading="lazy" alt=""></span><b>Telegram</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/nodedotjs.svg" width="26" height="26" loading="lazy" alt=""></span><b>Node.js</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/express.svg" width="26" height="26" loading="lazy" alt=""></span><b>Express</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/python.svg" width="26" height="26" loading="lazy" alt=""></span><b>Python</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/linux.svg" width="26" height="26" loading="lazy" alt=""></span><b>Linux</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/hetzner.svg" width="26" height="26" loading="lazy" alt=""></span><b>Hetzner</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/github.svg" width="26" height="26" loading="lazy" alt=""></span><b>GitHub</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/postman.svg" width="26" height="26" loading="lazy" alt=""></span><b>Postman</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/jira.svg" width="26" height="26" loading="lazy" alt=""></span><b>Jira</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/selenium.svg" width="26" height="26" loading="lazy" alt=""></span><b>Selenium</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/quickbooks.svg" width="26" height="26" loading="lazy" alt=""></span><b>QuickBooks</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/claude.svg" width="26" height="26" loading="lazy" alt=""></span><b>Claude</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/openai.svg" width="26" height="26" loading="lazy" alt=""></span><b>Codex</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/googlegemini.svg" width="26" height="26" loading="lazy" alt=""></span><b>Gemini</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/meta.svg" width="26" height="26" loading="lazy" alt=""></span><b>Meta Ads</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/salesforce.svg" width="26" height="26" loading="lazy" alt=""></span><b>Salesforce</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/n8n.svg" width="26" height="26" loading="lazy" alt=""></span><b>n8n</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/whatsapp.svg" width="26" height="26" loading="lazy" alt=""></span><b>WhatsApp</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/telegram.svg" width="26" height="26" loading="lazy" alt=""></span><b>Telegram</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/nodedotjs.svg" width="26" height="26" loading="lazy" alt=""></span><b>Node.js</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/express.svg" width="26" height="26" loading="lazy" alt=""></span><b>Express</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/python.svg" width="26" height="26" loading="lazy" alt=""></span><b>Python</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/linux.svg" width="26" height="26" loading="lazy" alt=""></span><b>Linux</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/hetzner.svg" width="26" height="26" loading="lazy" alt=""></span><b>Hetzner</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/github.svg" width="26" height="26" loading="lazy" alt=""></span><b>GitHub</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/postman.svg" width="26" height="26" loading="lazy" alt=""></span><b>Postman</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/jira.svg" width="26" height="26" loading="lazy" alt=""></span><b>Jira</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/selenium.svg" width="26" height="26" loading="lazy" alt=""></span><b>Selenium</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/quickbooks.svg" width="26" height="26" loading="lazy" alt=""></span><b>QuickBooks</b></li>
+        </ul>
+      </div>
+      <div class="dock rev">
+        <ul class="dock-track">
+        <li class="app"><span class="ico"><img src="logos/tools/nextdotjs.svg" width="26" height="26" loading="lazy" alt=""></span><b>Next.js</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/react.svg" width="26" height="26" loading="lazy" alt=""></span><b>React</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/typescript.svg" width="26" height="26" loading="lazy" alt=""></span><b>TypeScript</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/tailwindcss.svg" width="26" height="26" loading="lazy" alt=""></span><b>Tailwind</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/greensock.svg" width="26" height="26" loading="lazy" alt=""></span><b>GSAP</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/threedotjs.svg" width="26" height="26" loading="lazy" alt=""></span><b>three.js</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/supabase.svg" width="26" height="26" loading="lazy" alt=""></span><b>Supabase</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/firebase.svg" width="26" height="26" loading="lazy" alt=""></span><b>Firebase</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/sqlite.svg" width="26" height="26" loading="lazy" alt=""></span><b>SQLite</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/netlify.svg" width="26" height="26" loading="lazy" alt=""></span><b>Netlify</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/shopify.svg" width="26" height="26" loading="lazy" alt=""></span><b>Shopify</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/adobepremierepro.svg" width="26" height="26" loading="lazy" alt=""></span><b>Premiere Pro</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/adobelightroom.svg" width="26" height="26" loading="lazy" alt=""></span><b>Lightroom</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/adobeaftereffects.svg" width="26" height="26" loading="lazy" alt=""></span><b>After Effects</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/ffmpeg.svg" width="26" height="26" loading="lazy" alt=""></span><b>FFmpeg</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/elevenlabs.svg" width="26" height="26" loading="lazy" alt=""></span><b>ElevenLabs</b></li>
+        <li class="app"><span class="ico"><img src="logos/tools/obsidian.svg" width="26" height="26" loading="lazy" alt=""></span><b>Obsidian</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/nextdotjs.svg" width="26" height="26" loading="lazy" alt=""></span><b>Next.js</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/react.svg" width="26" height="26" loading="lazy" alt=""></span><b>React</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/typescript.svg" width="26" height="26" loading="lazy" alt=""></span><b>TypeScript</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/tailwindcss.svg" width="26" height="26" loading="lazy" alt=""></span><b>Tailwind</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/greensock.svg" width="26" height="26" loading="lazy" alt=""></span><b>GSAP</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/threedotjs.svg" width="26" height="26" loading="lazy" alt=""></span><b>three.js</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/supabase.svg" width="26" height="26" loading="lazy" alt=""></span><b>Supabase</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/firebase.svg" width="26" height="26" loading="lazy" alt=""></span><b>Firebase</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/sqlite.svg" width="26" height="26" loading="lazy" alt=""></span><b>SQLite</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/netlify.svg" width="26" height="26" loading="lazy" alt=""></span><b>Netlify</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/shopify.svg" width="26" height="26" loading="lazy" alt=""></span><b>Shopify</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/adobepremierepro.svg" width="26" height="26" loading="lazy" alt=""></span><b>Premiere Pro</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/adobelightroom.svg" width="26" height="26" loading="lazy" alt=""></span><b>Lightroom</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/adobeaftereffects.svg" width="26" height="26" loading="lazy" alt=""></span><b>After Effects</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/ffmpeg.svg" width="26" height="26" loading="lazy" alt=""></span><b>FFmpeg</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/elevenlabs.svg" width="26" height="26" loading="lazy" alt=""></span><b>ElevenLabs</b></li>
+        <li class="app" aria-hidden="true"><span class="ico"><img src="logos/tools/obsidian.svg" width="26" height="26" loading="lazy" alt=""></span><b>Obsidian</b></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="results">
-  <h2>Results</h2>
+<section class="sec" id="results" data-build>
+  <div class="sh">
+    <h2>Results</h2>
+    <p class="big screen-only"><span class="l">Numbers with</span><span class="l hot">a source.</span></p>
+  </div>
   <dl class="stats">
-    <div>
+    <div data-b>
       <dt data-count>17%</dt>
       <dd>reply rate on cold outreach: 58 of 340 hotels and resorts contacted<span class="src">Cold first messages · any reply · Nov 2026</span></dd>
     </div>
-    <div>
+    <div data-b>
       <dt data-count>54</dt>
       <dd>ticket purchases tracked from Meta ads, at about $1.30 of ad spend each<span class="src">Meta Marketing API</span></dd>
     </div>
-    <div>
+    <div data-b>
       <dt data-count>$0.65</dt>
       <dd>average cost per messaging conversation, 1,678 started<span class="src">Meta Marketing API</span></dd>
     </div>
-    <div>
+    <div data-b>
       <dt data-count>625,882</dt>
       <dd>people reached on Meta, April–November 2026<span class="src">Meta Marketing API</span></dd>
     </div>
-    <div>
+    <div data-b>
       <dt data-count>$543,256</dt>
       <dd>in revenue over six months<span class="src">Intuit QuickBooks</span></dd>
     </div>
-    <div>
+    <div data-b>
       <dt data-count>110%</dt>
-      <dd>of quota, on 250 B2B calls a day<span class="src">Intuit QuickBooks</span></dd>
+      <dd>of quota as an Account Executive<span class="src">Intuit QuickBooks · 40 B2B calls a day</span></dd>
     </div>
   </dl>
 </section>
 
-<section class="sec" id="work">
-  <h2>Selected work</h2>
+<section class="sec" id="work" data-build>
+  <div class="sh">
+    <h2>Selected work</h2>
+    <p class="big screen-only"><span class="l">Systems that</span><span class="l hot">find buyers.</span></p>
+    <p class="sh-note screen-only">Seven builds from 2026. Each one says what it does and what came out of it.</p>
+  </div>
   <div class="work">
-    <article data-tilt>
+    <article data-tilt data-b>
       <p class="kind">GTM engineering</p>
       <h3>Outbound prospecting pipeline</h3>
       <p>Research, a 100-point lead score and personalised outreach for 506 hotels and resorts across 21 markets. Each lead names the person who can say yes and grades every contact route by how it was verified.</p>
     </article>
-    <article data-tilt>
+    <article data-tilt data-b>
       <p class="kind">Paid growth</p>
       <h3>Meta acquisition, April–November 2026</h3>
       <p>1,678 messaging conversations and 36,366 link clicks on $1,092 in spend. For partner Easy Equb’s app launch: 75,724 reached, 6,795 link clicks and 435 conversations on $57.</p>
     </article>
-    <article data-tilt>
+    <article data-tilt data-b>
+      <p class="kind">AI agents · awaiting Meta App Review</p>
+      <h3>Messaging agent with human handoff</h3>
+      <p>An Instagram and Facebook agent for the Addis Connect events brand: a webhook server that verifies Meta’s signatures and drops duplicate deliveries, Claude replies grounded in an editable knowledge file, and escalation to a person on Telegram.</p>
+    </article>
+    <article class="screen-only" data-tilt data-b>
+      <p class="kind">Conversational AI</p>
+      <h3>WhatsApp assistant and lead capture</h3>
+      <p>A bilingual English and Amharic inquiry assistant in ManyChat for partner Unity Microfinance. It answers routine questions and hands complex ones to staff: 300 inquiry chats so far, and 72 leads logged and assigned.</p>
+    </article>
+    <article data-tilt data-b>
       <p class="kind">Integration</p>
       <h3>Ticket sync for a 300-seat event</h3>
       <p>A bridge that syncs sales across two ticketing storefronts so each price tier’s cap counts combined sales, with a Telegram alert on every sale. The paid campaign drove 54 tracked purchases at about $1.30 each.</p>
     </article>
-    <article data-tilt>
-      <p class="kind">AI tooling</p>
-      <h3>Premiere Pro MCP server (open source)</h3>
-      <p>Runs an open-source MCP server, built by another developer, that gives Claude 269 tools inside Adobe Premiere Pro for AI-assisted editing. Every change set is previewed before anything touches a timeline.</p>
-    </article>
-    <article data-tilt>
-      <p class="kind">AI operations</p>
-      <h3>14 services and scheduled jobs</h3>
-      <p>A Telegram-to-Claude operations bridge, weekly Meta reporting, ticket-sale alerts and social publishing, running unattended across a Linux VPS and macOS.</p>
-    </article>
-    <article data-tilt>
+    <article data-tilt data-b>
       <p class="kind">AI quality</p>
       <h3>Bilingual contract automation</h3>
       <p>An English service agreement translated into Amharic by an LLM, then checked: a back-translation confirms the meaning, code fails the build if any amount, date or form field goes missing, and it stays a draft until a native speaker approves. Gemini API, reportlab.</p>
     </article>
+    <article data-tilt data-b>
+      <p class="kind">AI operations</p>
+      <h3>14 services and scheduled jobs</h3>
+      <p>A Telegram-to-Claude operations bridge, weekly Meta reporting, ticket-sale alerts and social publishing, running unattended across a Linux VPS and macOS.</p>
+    </article>
   </div>
 </section>
 
-<section class="sec screen-only" id="ai" aria-label="How I work with AI">
-  <h2>AI stack</h2>
-  <div>
-    <p class="stack-flow" data-reveal><em>Claude Code</em> builds it. <em>Codex</em> argues with it. <em>Higgsfield</em> and <em>Muse</em> make the video and images. <em>Gemini</em> makes images and translates Amharic. <em>Grok</em> writes the prompts.</p>
-    <ul class="tools">
-      <li data-reveal><b>Claude Code</b><span class="job">Builds and runs the systems</span><p>The prospecting pipeline, ticket sync, and 14 services and scheduled jobs. Also drives an open-source Premiere Pro MCP server for editing.</p></li>
-      <li data-reveal><b>Codex</b><span class="job">Second opinion · images</span><p>An independent reviewer that challenges Claude’s work, and an image generator.</p></li>
-      <li data-reveal><b>Higgsfield + Muse</b><span class="job">AI video · images</span><p>Higgsfield makes the video and hero shots for ads; Muse makes images and video alongside it.</p></li>
-      <li data-reveal><b>Gemini</b><span class="job">Images · Amharic</span><p>Creates images, and translates Amharic, which other platforms struggle with.</p></li>
-      <li data-reveal><b>Grok bot</b><span class="job">Image and video prompts</span><p>Drafts the prompts the image and video tools run on.</p></li>
-    </ul>
+<section class="sec screen-only" id="ai" aria-label="How I work with AI" data-build>
+  <div class="sh">
+    <h2>How I work</h2>
+    <p class="big"><span class="l">How it</span><span class="l hot">gets built.</span></p>
   </div>
+  <div class="how">
+    <ol class="rules">
+      <li data-b><b>Evidence with every score</b><p>Each lead score comes with the public evidence behind it, and every contact route is graded by how it was verified.</p></li>
+      <li data-b><b>Checks live in code</b><p>The contract build fails if an amount, a date or a form field goes missing. That is a code check, not a line in a prompt.</p></li>
+      <li data-b><b>A person approves</b><p>Agents hand the hard questions to a person, and a translated contract stays a draft until a native speaker signs off.</p></li>
+      <li data-b><b>It says when it breaks</b><p>The ticket sync alerts me when it fails and again when it recovers, so the services can run unattended.</p></li>
+    </ol>
+    <figure class="side-cut" data-b>
+      <img src="img/dre-left-860.webp" srcset="img/dre-left-560.webp 315w, img/dre-left-860.webp 483w" sizes="(max-width:860px) 320px, 360px" width="483" height="860" loading="lazy" alt="Devondre Woodard in profile, wearing glasses and a pinstripe suit">
+    </figure>
+  </div>
+  <p class="stack-flow" data-b><em>Claude Code</em> builds it. <em>Codex</em> argues with it. <em>Higgsfield</em> and <em>Muse</em> make the video and images. <em>Gemini</em> makes images and translates Amharic. <em>Grok</em> writes the prompts.</p>
+  <ul class="tools">
+    <li data-b><span class="ico"><img src="logos/tools/claude.svg" width="24" height="24" loading="lazy" alt=""></span><b>Claude Code</b><span class="does">Builds and runs the systems</span><p>The prospecting pipeline, the messaging agent, the ticket sync, and 14 services and scheduled jobs.</p></li>
+    <li data-b><span class="ico"><img src="logos/tools/openai.svg" width="24" height="24" loading="lazy" alt=""></span><b>Codex</b><span class="does">Second opinion · images</span><p>An independent reviewer that challenges Claude’s work, and an image generator.</p></li>
+    <li data-b><span class="ico" aria-hidden="true">H</span><span class="ico" aria-hidden="true">M</span><b>Higgsfield + Muse</b><span class="does">AI video · images</span><p>Higgsfield makes the video and hero shots for ads; Muse makes images and video alongside it.</p></li>
+    <li data-b><span class="ico"><img src="logos/tools/googlegemini.svg" width="24" height="24" loading="lazy" alt=""></span><b>Gemini</b><span class="does">Images · Amharic</span><p>Creates images, and translates Amharic, which other platforms struggle with.</p></li>
+    <li data-b><span class="ico" aria-hidden="true">G</span><b>Grok bot</b><span class="does">Image and video prompts</span><p>Drafts the prompts the image and video tools run on.</p></li>
+  </ul>
 </section>
 
-<section class="sec" id="experience">
-  <h2>Experience</h2>
-  <div>
-    <article class="job" data-reveal>
+<section class="sec" id="experience" data-build>
+  <div class="sh">
+    <h2>Experience</h2>
+    <p class="big screen-only"><span class="l">The</span><span class="l hot">record.</span></p>
+  </div>
+  <div class="jobs">
+    <article class="job" data-b>
       <div class="row"><h3>Mercor</h3><p class="when">Oct 2026 – Present</p></div>
       <p class="title">AI Review Implementation (Contract) · Remote</p>
       <ul>
@@ -567,17 +862,17 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
       </ul>
     </article>
 
-    <article class="job" data-reveal>
+    <article class="job" data-b>
       <div class="row"><h3>InterVision Media</h3><p class="when">Apr 2026 – Present</p></div>
       <p class="title">AI Automation &amp; GTM Engineer · Remote</p>
       <ul>
         <li>Built the outbound pipeline behind a 17% cold reply rate; ran Meta ads at about $0.65 per conversation.</li>
-        <li>Event management for partner Unity Microfinance’s launch on 10 November 2026, planned for 200 guests, after an AI-generated video teaser campaign.</li>
-        <li>Commercial films for hotel clients Leopard Beach Resort and Shitaye Suite Hotel, and a launch ad for partner Reportage Towers.</li>
+        <li>Built a bilingual WhatsApp assistant and lead capture for partner Unity Microfinance (300 inquiry chats, 72 leads logged), and an Instagram and Facebook messaging agent with human handoff.</li>
+        <li>Event management for partner Unity Microfinance’s 200-guest launch on 10 November 2026, after an AI-generated video teaser campaign; commercial films for hotel clients Leopard Beach Resort and Shitaye Suite Hotel, and a launch ad for partner Reportage Towers.</li>
       </ul>
     </article>
 
-    <article class="job" data-reveal>
+    <article class="job" data-b>
       <div class="row"><h3>Intuit QuickBooks</h3><p class="when">Feb 2024 – Apr 2026</p></div>
       <div class="row"><p class="title">QA Analyst (Web &amp; SaaS Applications)</p><p class="when">Jan 2026 – Apr 2026</p></div>
       <ul>
@@ -591,12 +886,12 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
       </ul>
       <div class="row"><p class="title">Sales Consultant</p><p class="when">Feb 2024 – Oct 2024</p></div>
       <ul>
-        <li>Promoted to Account Executive in October 2024.</li>
+        <li>Made 250 B2B calls a day; promoted to Account Executive in October 2024.</li>
       </ul>
-      <p class="results"><b>Sales results</b>$543,256 in revenue over six months · 110% of quota · 250 B2B calls a day</p>
+      <p class="results"><b>Sales results</b>$543,256 in revenue over six months · 110% of quota as Account Executive</p>
     </article>
 
-    <article class="job" data-reveal>
+    <article class="job" data-b>
       <div class="row"><h3>Hertz</h3><p class="when">Mar 2022 – Jan 2024</p></div>
       <p class="title">QA Engineer (Vended &amp; API Applications)</p>
       <ul>
@@ -607,35 +902,40 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
   </div>
 </section>
 
-<section class="sec" id="skills">
-  <h2>Skills</h2>
+<section class="sec" id="skills" data-build>
+  <div class="sh">
+    <h2>Skills</h2>
+    <p class="big screen-only"><span class="l">What I</span><span class="l hot">reach for.</span></p>
+  </div>
   <div class="skills">
-    <div data-reveal>
+    <div data-b>
       <h3>AI &amp; automation</h3>
       <p><span class="lvl">Core</span>Claude Code, Claude API, MCP servers, Meta Marketing API, rubric and prompt design</p>
       <p class="screen-only"><span class="lvl">Familiar</span>Codex, Gemini API, Python (reading scripts, API calls), Node.js, Express, REST APIs and webhooks, n8n, Trigger.dev, Apify, Linux and systemd, Hetzner, tmux, launchd, Telegram bots, ETL pipelines, Whisper transcription</p>
       <p class="print-only"><span class="lvl">Familiar</span>Python (reading scripts, API calls), Node.js, REST APIs and webhooks, n8n, Trigger.dev, Linux and systemd</p>
     </div>
-    <div data-reveal>
+    <div data-b>
       <h3>GTM &amp; growth</h3>
       <p><span class="lvl">Core</span>Meta Ads, Meta Pixel conversion tracking, lead research and scoring, outbound personalisation, consultative discovery, BANT qualification, Salesforce</p>
       <p class="screen-only"><span class="lvl">Familiar</span>ManyChat, Hunter.io, Excel automation, QuickBooks Online and Desktop</p>
     </div>
-    <div data-reveal>
+    <div data-b>
       <h3>QA &amp; testing</h3>
       <p><span class="lvl">Core</span>Manual, functional and regression testing, UAT, cross-browser and mobile, API testing with Postman, SQL, defect triage, test documentation, Azure DevOps, Jira</p>
       <p><span class="lvl">Familiar</span>Selenium, Playwright, REST-Assured</p>
     </div>
-    <p class="also screen-only" data-reveal><span class="lvl">Web &amp; data</span>Next.js, React, TypeScript, Tailwind CSS, GSAP, Framer Motion, three.js, SQLite, Supabase, Firebase / Firestore, Netlify, GitHub Pages, Shopify, PDF generation, Apple Vision (Swift)</p>
-    <p class="also screen-only" data-reveal><span class="lvl">Media</span>Adobe Premiere Pro, Lightroom, After Effects, CapCut, Pixieset, Remotion, ffmpeg, ImageMagick, Higgsfield (Kling, Veo, Seedance), ElevenLabs, audio editing and cleanup, Obsidian</p>
+    <p class="also screen-only" data-b><span class="lvl">Web &amp; data</span>Next.js, React, TypeScript, Tailwind CSS, GSAP, Framer Motion, three.js, SQLite, Supabase, Firebase / Firestore, Netlify, GitHub Pages, Shopify, PDF generation, Apple Vision (Swift)</p>
+    <p class="also screen-only" data-b><span class="lvl">Media</span>Adobe Premiere Pro, Lightroom, After Effects, CapCut, Pixieset, Remotion, ffmpeg, ImageMagick, Higgsfield (Kling, Veo, Seedance), ElevenLabs, audio editing and cleanup, Obsidian</p>
     <p class="also print-only"><span class="lvl">Also</span>Next.js, React, TypeScript, Supabase, Firebase, Netlify · Adobe Premiere Pro, Lightroom, Remotion, ffmpeg</p>
     <p class="also print-only"><span class="lvl">AI stack</span>Claude Code builds · Codex reviews and makes images · Higgsfield and Muse make video and images · Gemini makes images, translates Amharic · Grok bot writes prompts</p>
   </div>
 </section>
 
-<section class="sec" id="education">
-  <h2>Education</h2>
-  <div data-reveal>
+<section class="sec" id="education" data-build>
+  <div class="sh">
+    <h2>Education</h2>
+  </div>
+  <div data-b>
     <p class="edu"><b>BA, Business Management</b> — University of Texas at Arlington, expected 2027</p>
     <ul class="certs">
       <li>Generative AI with LLMs <span>— DeepLearning.AI</span></li>
@@ -643,25 +943,48 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
       <li>Introduction to Generative AI – Art of the Possible <span>— AWS</span></li>
       <li>AI Fundamentals for Non-Data Scientists <span>— University of Pennsylvania</span></li>
       <li>Introduction to AI <span>— University of Helsinki &amp; MinnaLearn</span></li>
+      <li class="screen-only">Sales Software, Inside Sales and Inbound Marketing <span>— HubSpot Academy</span></li>
     </ul>
-    <p class="issued">Certifications issued November 2025</p>
+    <p class="issued screen-only">AI certifications issued November 2025 · HubSpot Academy June 2023</p>
+    <p class="issued print-only">AI certifications issued November 2025 · HubSpot Academy Sales Software, Inside Sales and Inbound Marketing, June 2023</p>
   </div>
 </section>
 
-<section class="sec network screen-only" id="network" aria-label="Network">
-  <h2>Network</h2>
+<section class="sec network screen-only" id="network" aria-label="Network" data-build>
+  <div class="sh">
+    <h2>Network</h2>
+    <p class="big"><span class="l">In the</span><span class="l hot">room.</span></p>
+  </div>
   <div class="net">
-    <figure class="net-photo wide">
+    <figure class="net-photo wide" data-b>
       <div class="net-frame"><img src="dre-ac3-networking.jpg" width="1160" height="725" loading="lazy" alt="Devondre Woodard in conversation with a guest at Addis Connect 3.0"></div>
       <figcaption><b>Addis Connect</b>The professional networking events I host. Here at 3.0; the 300-seat event under Selected work was 4.0.</figcaption>
     </figure>
-    <figure class="net-photo">
+    <figure class="net-photo" data-b>
       <div class="net-frame"><img src="dre-mixercloud.jpg" width="440" height="550" loading="lazy" alt="Devondre Woodard at a MixerCloud event"></div>
       <figcaption><b>MixerCloud</b>A network for technology professionals</figcaption>
     </figure>
-    <figure class="net-photo">
+    <figure class="net-photo" data-b>
       <div class="net-frame"><img src="dre-ac2-interview.jpg" width="600" height="750" loading="lazy" alt="Devondre Woodard interviewing a guest at Addis Connect 2.0"></div>
       <figcaption><b>Addis Connect 2.0</b>Interviewing a guest at The Alchemist</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec screen-only" id="contact" aria-label="Contact" data-build>
+  <div class="sh">
+    <h2>Contact</h2>
+    <p class="big sm"><span class="l">Got a workflow</span><span class="l hot">worth automating?</span></p>
+  </div>
+  <div class="contact-body">
+    <div>
+      <p class="lede" data-b>Email is the fastest way to reach me. The PDF has the same record on two pages.</p>
+      <a class="mail" data-b href="mailto:Devondre.M.Woodard@gmail.com">Devondre.M.Woodard@gmail.com</a>
+      <p class="cta" data-b><a class="btn hot" href="mailto:Devondre.M.Woodard@gmail.com" data-magnet><span>Email me</span><span class="ar" aria-hidden="true">↗</span></a><a class="btn ghost" href="https://www.linkedin.com/in/devondre-woodard-610952266" data-magnet><span>LinkedIn</span></a><a class="btn ghost" href="Devondre_Woodard_Portfolio.pdf" download data-magnet><span>Download PDF</span></a></p>
+      <p class="where" data-b>Remote · U.S. citizen</p>
+    </div>
+    <figure class="side-cut" data-b>
+      <img src="img/dre-right-960.webp" srcset="img/dre-right-600.webp 411w, img/dre-right-960.webp 658w" sizes="(max-width:860px) 320px, 380px" width="658" height="960" loading="lazy" alt="Devondre Woodard in a pinstripe suit, looking to the side">
     </figure>
   </div>
 </section>
@@ -669,6 +992,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
 <footer class="foot">
   <p>Devondre Woodard · <a href="mailto:Devondre.M.Woodard@gmail.com">Devondre.M.Woodard@gmail.com</a></p>
   <p>Updated November 2026</p>
+  <p class="built screen-only">Built by directing Claude Code. The labelled cursors are an animation of how I work with AI agents, not a live system.</p>
 </footer>
 
 </div>
