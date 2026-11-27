@@ -2,14 +2,19 @@
 // off, ?static (used by build-pdf.sh), or reduced motion, the page is complete
 // as written in the HTML.
 //
-// - hero: the page "builds" on load (name types in, cut-out rises, numbers count)
+// - hero: the page "builds" on load when the scripts arrive in time (name types in, cut-out rises, numbers count)
 //   while the agent cursors work on it; the 3D word recedes as the hero scrolls away
 // - sections: each headline types in and its blocks rise as the section arrives
 // - statement: words light up as it scrolls through; photos drift in their frames
 // - buttons pull toward the pointer, work cards tilt
 // - print: every tween is reverted before printing
 
-const STATIC = new URLSearchParams(location.search).has("static");
+const params = new URLSearchParams(location.search);
+const STATIC = params.has("static");
+// How long the page has been on screen. Past about a second the CSS has already
+// faded the hero in (slow connection), so the intro is skipped rather than replayed.
+const painted = performance.getEntriesByType("paint").find((e) => e.name === "first-contentful-paint")?.startTime ?? 0;
+const LATE = params.has("late") || performance.now() - painted > 900;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const root = document.documentElement;
@@ -19,6 +24,9 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 // ── 3D word ─────────────────────────────────────────────────────────────────
 let word3d = null;
 async function load3d() {
+  // three.js is the heaviest file on the page; on data-saver or 2G the flat word stays.
+  const conn = navigator.connection;
+  if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""))) return null;
   try {
     const { startWord } = await import("./word3d.js");
     word3d = await startWord({ canvas: $("#word3d"), anchor: $(".giant"), hero: $(".hero"), reduced });
@@ -113,7 +121,7 @@ function intro(gsap, crew) {
   gsap.set(proof, { opacity: 0, x: 26 });
   gsap.set(nav, { opacity: 0, y: -30 });
   gsap.set(giant, { opacity: 0 });
-  root.classList.remove("js-intro"); // inline states have taken over from the first-paint CSS
+  root.classList.add("js-on"); // inline states have taken over from the first-paint CSS
 
   // The word: 3D when WebGL is there, the HTML gradient word when it is not.
   load3d().then((w) => {
@@ -333,7 +341,12 @@ if (!STATIC && !reduced && gsap && window.ScrollTrigger) {
     console.warn("agent cursors unavailable", err);
   }
 
-  intro(gsap, crew);
+  if (LATE) {
+    // The hero is already showing: leave it, bring the 3D word in when it arrives.
+    root.classList.add("js-on");
+    load3d();
+    crew?.startIdle();
+  } else intro(gsap, crew);
   const story = build(gsap, crew);
   magnets(gsap);
   tilt();
@@ -346,5 +359,5 @@ if (!STATIC && !reduced && gsap && window.ScrollTrigger) {
   document.fonts?.ready.then(() => window.ScrollTrigger.refresh());
   addEventListener("load", () => window.ScrollTrigger.refresh(), { once: true });
 } else {
-  root.classList.remove("js-intro");
+  root.classList.add("js-on");
 }
