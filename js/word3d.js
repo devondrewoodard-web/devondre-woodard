@@ -1,7 +1,7 @@
 // The lit, extruded 3D word behind the hero cut-out.
 //
 // Each letter is its own mesh so the word can assemble on load (letters flip up
-// from edge-on). Colour is a vermilion gradient baked into vertex colours, bright
+// from edge-on). Colour is a gradient baked into vertex colours, bright
 // at the top and falling to near-black at the foot so the word sinks into the
 // page. The group is fitted to the box of the HTML word (.giant), so the layout
 // never moves when 3D takes over.
@@ -14,7 +14,7 @@ import { TextGeometry } from "./vendor/TextGeometry.js";
 import { RoomEnvironment } from "./vendor/RoomEnvironment.js";
 
 // foot → head
-const STOPS = ["#0b0302", "#4a1005", "#cf3410", "#ff5320"].map((c) => new THREE.Color(c));
+const STOPS = ["#02040b", "#0a2163", "#2566f0", "#86b6ff"].map((c) => new THREE.Color(c));
 const AT = [0, 0.36, 0.76, 1];
 function ramp(t, out) {
   const x = Math.min(1, Math.max(0, t));
@@ -52,8 +52,8 @@ export async function startWord({ canvas, anchor, hero, reduced, text = "PORTFOL
   const key = new THREE.DirectionalLight(0xffffff, 0.75);
   key.position.set(-3, 6, 8);
   scene.add(key);
-  const warm = new THREE.PointLight(0xff7a3a, 16, 40, 1.6);
-  const rim = new THREE.PointLight(0xffd9c2, 7, 40, 1.6);
+  const warm = new THREE.PointLight(0x4f8fff, 16, 40, 1.6);
+  const rim = new THREE.PointLight(0xd9e7ff, 7, 40, 1.6);
   scene.add(warm, rim);
 
   // ── build the word ────────────────────────────────────────────────────────
@@ -71,7 +71,7 @@ export async function startWord({ canvas, anchor, hero, reduced, text = "PORTFOL
     envMapIntensity: 0.22,
   });
   const wall = face.clone();
-  wall.color.set(0x55190a);
+  wall.color.set(0x0d2466);
   wall.roughness = 0.5;
   const material = [face, wall]; // TextGeometry groups: 0 = faces, 1 = sides
   const TRACK = 0.02;

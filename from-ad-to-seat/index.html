@@ -15,8 +15,8 @@
 <meta property="og:image:alt" content="From Ad to Seat, a project walkthrough by Devondre Woodard">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://devondrewoodard-web.github.io/devondre-woodard/from-ad-to-seat/">
-<meta name="theme-color" content="#0b0a09">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23F2491D'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%230a0908' text-anchor='middle'%3EDW%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#06080d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233D86FF'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%2306080d' text-anchor='middle'%3EDW%3C/text%3E%3C/svg%3E">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,19 +25,19 @@
 <style>
 /* Layout: a launch page crossed with a systems console. Full-bleed bands around one 1200px column.
    The architecture diagram is the centerpiece and every other section points back at its parts.
-   Seat dots are the recurring motif, with one seat lit in vermilion. Dark is the default look. */
+   Seat dots are the recurring motif, with one seat lit in the accent colour. Dark is the default look. */
 :root{
   color-scheme:dark;
-  --bg:#0b0a09; --bg-2:#100e0c; --panel:#161311; --panel-2:#1e1a17; --raise:#27221d;
-  --line:rgba(245,238,228,.11); --line-2:rgba(245,238,228,.22);
-  --fg:#f5f1ea; --fg-2:#beb7ab; --fg-3:#938c80;
-  --accent:#cf3f17; --accent-ink:#f4592e; --accent-soft:rgba(207,63,23,.16); --on-accent:#fff7f2;
-  --demand:#6aa5ff; --sync:#2dd4bf; --alert:#f4592e;
-  --ok:#43d08f; --warn:#f2b84b; --bad:#ff6352;
-  --tile:#f6f2eb; --tile-ink:#15171b;
-  --glow:rgba(207,63,23,.28); --glow-2:rgba(106,165,255,.09);
+  --bg:#06080d; --bg-2:#0a0d13; --panel:#0e121a; --panel-2:#131926; --raise:#1b2231;
+  --line:rgba(242,244,248,.11); --line-2:rgba(242,244,248,.22);
+  --fg:#f2f4f8; --fg-2:#aab3c2; --fg-3:#8c95a5;
+  --accent:#3d86ff; --accent-ink:#5b9bff; --accent-soft:rgba(61,134,255,.16); --on-accent:#06080d;
+  --demand:#5b9bff; --sync:#ffd23f; --alert:#ff4d40;
+  --ok:#5b9bff; --warn:#ffd23f; --bad:#ff5a4e;
+  --tile:#f2f4f8; --tile-ink:#06080d;
+  --glow:rgba(61,134,255,.28); --glow-2:rgba(255,210,63,.07);
   --shadow:0 24px 60px -26px rgba(0,0,0,.85);
-  --bar:rgba(11,10,9,.8); --grain:.07;
+  --bar:rgba(6,8,13,.8); --grain:.07;
   --sans:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --r:18px;
@@ -45,16 +45,16 @@
 }
 :root[data-theme="light"]{
   color-scheme:light;
-  --bg:#f5f2ec; --bg-2:#efebe4; --panel:#ffffff; --panel-2:#fbf9f5; --raise:#e9e4dc;
-  --line:rgba(21,23,27,.11); --line-2:rgba(21,23,27,.24);
-  --fg:#15171b; --fg-2:#454a52; --fg-3:#666c75;
-  --accent:#cf3f17; --accent-ink:#b93613; --accent-soft:rgba(207,63,23,.09); --on-accent:#fff7f2;
-  --demand:#1f5fd6; --sync:#0a7d70; --alert:#c53a14;
-  --ok:#157a4c; --warn:#8a5700; --bad:#b3261e;
-  --tile:#ffffff; --tile-ink:#15171b;
-  --glow:rgba(207,63,23,.13); --glow-2:rgba(31,95,214,.07);
-  --shadow:0 18px 40px -24px rgba(40,30,20,.4);
-  --bar:rgba(245,242,236,.86); --grain:0;
+  --bg:#f4f5f8; --bg-2:#eceef3; --panel:#ffffff; --panel-2:#f8f9fb; --raise:#e2e6ee;
+  --line:rgba(11,15,23,.11); --line-2:rgba(11,15,23,.24);
+  --fg:#0b0f17; --fg-2:#404857; --fg-3:#5e6676;
+  --accent:#1f5fd6; --accent-ink:#1a52bd; --accent-soft:rgba(31,95,214,.09); --on-accent:#ffffff;
+  --demand:#1f5fd6; --sync:#8a5d00; --alert:#c5221f;
+  --ok:#1f5fd6; --warn:#8a5d00; --bad:#b3261e;
+  --tile:#ffffff; --tile-ink:#0b0f17;
+  --glow:rgba(31,95,214,.13); --glow-2:rgba(255,196,0,.12);
+  --shadow:0 18px 40px -24px rgba(11,15,23,.4);
+  --bar:rgba(244,245,248,.86); --grain:0;
 }
 .lg-meta{--b:#0467DF}.lg-instagram{--b:#FF0069}.lg-facebook{--b:#0866FF}.lg-claude{--b:#D97757}.lg-nextdotjs{--b:#000000}.lg-netlify{--b:#00C7B7}.lg-nodedotjs{--b:#5FA04E}.lg-express{--b:#000000}.lg-firebase{--b:#DD2C00}.lg-telegram{--b:#26A5E4}.lg-ubuntu{--b:#E95420}.lg-caddy{--b:#1F88C0}.lg-ffmpeg{--b:#007808}.lg-openai{--b:#412991}
 

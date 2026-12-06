@@ -10,17 +10,17 @@
 // reduced motion, and nothing on the page depends on it.
 
 const ROSTER = [
-  { name: "Copy", c: "#3fd5e6", idle: ["proofing", "tightening"] },
-  { name: "Layout", c: "#ffd447", idle: ["measuring", "aligning"] },
-  { name: "QA", c: "#a98bff", idle: ["checked ✓", "regression ✓"] },
+  { name: "Copy", c: "#3d86ff", idle: ["proofing", "tightening"] },
+  { name: "Layout", c: "#ffd23f", idle: ["measuring", "aligning"] },
+  { name: "QA", c: "#9cc0ff", idle: ["checked ✓", "regression ✓"] },
   { name: "Scout", c: "#5ab4ff", idle: ["reading", "researching"] },
-  { name: "Motion", c: "#ff6fae", idle: ["easing", "timing"] },
-  { name: "Score", c: "#52e08a", idle: ["scoring", "checking sources"] },
-  { name: "Deploy", c: "#ff9d45", idle: ["live", "watching"] },
-  { name: "Review", c: "#f4f1ea", idle: ["second opinion", "approved ✓"] },
+  { name: "Motion", c: "#ffe58a", idle: ["easing", "timing"] },
+  { name: "Score", c: "#c4d8ff", idle: ["scoring", "checking sources"] },
+  { name: "Deploy", c: "#ff4d40", idle: ["live", "watching"] },
+  { name: "Review", c: "#f2f4f8", idle: ["second opinion", "approved ✓"] },
 ];
 const ARROW =
-  '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1.5l11.2 5.1-4.7 1.7-1.8 4.9z" fill="var(--c)" stroke="#0a0908" stroke-width="1" stroke-linejoin="round"/></svg>';
+  '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1.5l11.2 5.1-4.7 1.7-1.8 4.9z" fill="var(--c)" stroke="#06080d" stroke-width="1" stroke-linejoin="round"/></svg>';
 
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
@@ -35,6 +35,7 @@ export function createAgents(gsap, { count = 6 } = {}) {
     const el = document.createElement("div");
     el.className = "ag";
     el.style.setProperty("--c", r.c);
+    if (r.t) el.style.setProperty("--t", r.t);
     el.innerHTML = `${ARROW}<span class="chip"><i></i>${r.name}</span>`;
     layer.appendChild(el);
     return { ...r, el, x: 0, y: 0, shown: false, busyUntil: 0 };
@@ -97,6 +98,7 @@ export function createAgents(gsap, { count = 6 } = {}) {
     const b = document.createElement("div");
     b.className = "abox";
     b.style.setProperty("--c", a.c);
+    if (a.t) b.style.setProperty("--t", a.t);
     const label = dims ? `${a.name} · ${Math.round(r.w)} × ${Math.round(r.h)}` : `${a.name} · ${text}`;
     b.innerHTML = `<i></i><i></i><i></i><i></i><b>${label}</b>`;
     layer.appendChild(b);
