@@ -375,6 +375,12 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
   .net figcaption{margin-top:14px;font-size:15px;line-height:1.45;color:var(--ink-2)}
   .net figcaption b{display:block;margin-bottom:4px;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 
+  /* ── video ── */
+  .reel-frame{aspect-ratio:16/9;overflow:hidden;border-radius:14px;border:1px solid var(--hair);background:var(--paper);box-shadow:0 40px 90px -50px rgba(var(--glow-rgb),.55)}
+  .reel-frame video{display:block;width:100%;height:100%;object-fit:contain;background:var(--paper)}
+  .reel figcaption{margin-top:14px;font-size:15px;line-height:1.45;color:var(--ink-2)}
+  .reel figcaption b{display:block;margin-bottom:4px;font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+
   /* ── contact ── */
   .contact-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:64px;align-items:start}
   .contact-body .side-cut{margin-top:-230px}
@@ -454,6 +460,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
 }
 @media screen and (max-width:640px){
   .page{padding:0 18px}
+  .reel-frame{aspect-ratio:4/5}
   .topnav{top:10px;font-size:13px}
   .topnav .hide-sm{display:none}
   .topnav .links a{padding:7px 11px}
@@ -1015,6 +1022,24 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius
       <figcaption><b>Addis Connect 2.0</b>Interviewing a guest at The Alchemist</figcaption>
     </figure>
   </div>
+</section>
+
+<section class="sec screen-only" id="video" aria-label="Video" data-build>
+  <div class="sh">
+    <h2>Video</h2>
+    <p class="big"><span class="l">The short</span><span class="l hot">version.</span></p>
+    <p class="sh-note">Under two minutes: what I sold, what I tested and what I build now.</p>
+  </div>
+  <figure class="reel" data-b>
+    <div class="reel-frame">
+      <video controls playsinline preload="none" poster="video/overview-16x9.jpg" width="1920" height="1080" aria-label="Devondre Woodard, a 1 minute 44 second overview. Captions are on screen.">
+        <source src="video/overview-4x5.mp4" type="video/mp4" media="(max-width:640px)">
+        <source src="video/overview-16x9.mp4" type="video/mp4">
+        <a href="video/overview-16x9.mp4">Watch the overview video</a>
+      </video>
+    </div>
+    <figcaption><b>Overview · 1:44</b>Sales at Intuit QuickBooks, QA, then AI automation and go-to-market work at InterVision Media. Captions are on screen.</figcaption>
+  </figure>
 </section>
 
 <section class="sec screen-only" id="contact" aria-label="Contact" data-build>
