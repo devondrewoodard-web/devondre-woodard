@@ -21,9 +21,8 @@ const root = document.documentElement;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-// Phones get the 4:5 cut of the overview video (see its <source media>), so they get its cover too.
-const reel = $(".reel video");
-if (reel && matchMedia("(max-width: 640px)").matches) reel.poster = "video/overview-4x5.jpg";
+// Phones get the 4:5 cut of each video (see its <source media>), so they get its 4:5 cover too.
+if (matchMedia("(max-width: 640px)").matches) $$(".reel video[data-poster-sm]").forEach((v) => (v.poster = v.dataset.posterSm));
 
 // ── 3D word ─────────────────────────────────────────────────────────────────
 let word3d = null;
