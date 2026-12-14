@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Meta Council: project walkthrough · Devondre Woodard</title>
+<meta name="description" content="A panel of AI advisors that argues about a Meta ad before money goes behind it. I tested it on ten of my own past ads with the results hidden, and published the score.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Meta Council: project walkthrough">
+<meta property="og:description" content="A panel of AI advisors that judges Meta ads, and the blind test I ran on it. It finds faults. It can't pick winners.">
+<meta property="og:url" content="https://devondrewoodard-web.github.io/devondre-woodard/meta-council/">
+<meta property="og:image" content="https://devondrewoodard-web.github.io/devondre-woodard/meta-council/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Meta Council, a project by Devondre Woodard">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://devondrewoodard-web.github.io/devondre-woodard/meta-council/">
+<meta name="theme-color" content="#06080d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233D86FF'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%2306080d' text-anchor='middle'%3EDW%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url(../fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(../fonts/plexmono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(../fonts/plexmono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Anton";src:url(../fonts/anton.ttf) format("truetype");font-weight:400;font-display:swap}
+:root{
+  color-scheme:dark;
+  --bg:#06080d; --panel:#0e121a; --line:rgba(242,244,248,.11); --line-2:rgba(242,244,248,.22);
+  --fg:#f2f4f8; --fg-2:#aab3c2; --fg-3:#8c95a5;
+  --accent:#3d86ff; --accent-ink:#5b9bff; --on-accent:#06080d; --hi:#ffd23f;
+  --display:"Anton",Impact,sans-serif; --body:"Bricolage Grotesque",-apple-system,BlinkMacSystemFont,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(900px circle at 85% -10%,rgba(61,134,255,.18),transparent 60%),var(--bg);color:var(--fg);font:17px/1.6 var(--body)}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3)}
+.top a{text-decoration:none;color:var(--fg-2)}
+.top a:hover,.top a:focus-visible{color:var(--accent-ink)}
+.k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin:0}
+h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(56px,9vw,124px);line-height:.95;letter-spacing:.01em;margin:14px 0 18px}
+.lede{font-size:clamp(19px,2vw,23px);line-height:1.45;max-width:34em;margin:0 0 14px;color:var(--fg)}
+.note{font-size:15px;color:var(--fg-3);max-width:46em;margin:0}
+.hero{padding:40px 0 10px}
+section{padding:64px 0 0}
+h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(34px,4.4vw,56px);line-height:1;letter-spacing:.012em;margin:0 0 18px}
+.sub{max-width:44em;margin:0 0 28px;color:var(--fg-2)}
+
+/* the test: one scale, three bars, and the bar it had to clear */
+.test{margin:34px 0 0;padding:30px 32px 26px;border:1px solid var(--line-2);border-radius:14px;background:var(--panel)}
+.test h2{margin-bottom:10px}
+.test .sub{margin-bottom:34px}
+.plot{position:relative;display:grid;gap:22px;padding:34px 0 34px}
+.row{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;align-items:center}
+.row span{font-size:16.5px;line-height:1.3;color:var(--fg-2)}
+.row.us span{color:var(--fg);font-weight:650}
+.track{position:relative;height:34px;border-radius:6px;background:rgba(242,244,248,.05)}
+.fill{position:absolute;inset:0 auto 0 0;width:var(--v);border-radius:6px;background:#465063}
+.us .fill{background:var(--accent)}
+.fill b{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-weight:500;font-size:15px;color:var(--fg)}
+.us .fill b{color:var(--on-accent)}
+.lines{position:absolute;inset:0 0 0 250px;pointer-events:none}
+.lines i{position:absolute;top:0;bottom:0;left:var(--v);border-left:2px dashed var(--line-2);font:500 12.5px/1 var(--mono);color:var(--fg-3)}
+.lines i.pass{border-color:var(--hi);color:var(--hi)}
+.lines i em{position:absolute;left:8px;white-space:nowrap;font-style:normal}
+.lines i.pass em{top:0}
+.lines i.coin em{bottom:0;left:auto;right:8px}
+.test .after{margin:16px 0 0;max-width:46em}
+.test .small{margin:14px 0 0;font-size:15px;color:var(--fg-3);max-width:50em}
+
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:72px minmax(0,1fr);gap:2px 14px;padding:22px 0 24px;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s,decimal-leading-zero);grid-row:1/3;font-family:var(--display);font-size:36px;line-height:1;color:var(--accent-ink)}
+.steps b{font-size:21px;font-weight:680;letter-spacing:-.015em}
+.steps p{margin:0;color:var(--fg-2);max-width:44em}
+
+.run{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px}
+.card{padding:26px 28px 28px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.card .k{margin-bottom:12px}
+.card ul{margin:0;padding:0;list-style:none}
+.card li+li{margin-top:14px}
+.card li{color:var(--fg-2)}
+.card li b{color:var(--fg)}
+.verdict{margin:0 0 4px;font-family:var(--display);text-transform:uppercase;font-size:clamp(30px,3.4vw,44px);line-height:1.05;color:var(--hi)}
+.verdict+p{margin:0 0 20px;color:var(--fg-2)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-family:var(--mono);font-weight:400;font-size:12.5px;text-align:left;color:var(--fg-3);padding:0 0 8px}
+td{padding:11px 0;border-top:1px solid var(--line);color:var(--fg-2)}
+td:first-child{color:var(--fg)}
+td+td,th+th{text-align:right;white-space:nowrap;padding-left:14px;font-variant-numeric:tabular-nums}
+.run+p{margin:22px 0 0;max-width:46em;color:var(--fg-2)}
+
+.seats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:14px}
+.seats li{padding:20px 22px 22px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.seats b{display:block;font-size:19px;font-weight:680;margin-bottom:4px}
+.seats span{color:var(--fg-2);font-size:15.5px}
+.rule{margin:48px 0 0;padding:30px 32px;border:1px solid var(--accent);border-radius:14px;background:radial-gradient(520px circle at 100% 0%,rgba(61,134,255,.2),transparent 65%),var(--panel)}
+.rule .k{margin-bottom:10px}
+.rule p.big{margin:0;font-size:clamp(24px,3vw,38px);font-weight:680;line-height:1.15;letter-spacing:-.02em}
+.rule em{font-style:normal;color:var(--hi)}
+.mine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+.mine h3{margin:0 0 8px;font-size:21px;font-weight:680;letter-spacing:-.015em}
+.mine p{margin:0;color:var(--fg-2)}
+footer{margin:72px 0 0;padding:26px 0 40px;border-top:1px solid var(--line);font-size:14.5px;color:var(--fg-3)}
+footer p{margin:0 0 14px;max-width:56em}
+footer div{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-family:var(--mono);font-size:12.5px}
+footer a,.mine a{color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}
+@media (max-width:820px){.run,.mine{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .steps li{grid-template-columns:52px minmax(0,1fr)}.steps li::before{font-size:28px}
+  .test,.rule,.card{padding:24px 20px}
+  .row{grid-template-columns:minmax(0,1fr);gap:6px}
+  .row span{position:relative;z-index:1;justify-self:start;padding-right:8px;background:var(--panel)}
+  .lines{inset:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top" aria-label="Site">
+    <a href="../">← Devondre Woodard</a>
+    <span>Project walkthrough</span>
+  </nav>
+
+  <header class="hero">
+    <p class="k">Project · testing an AI system</p>
+    <h1>Meta Council</h1>
+    <p class="lede">A panel of AI advisors that argues about a Facebook or Instagram ad before any money goes behind it. Then I tested the panel on ten of my own past ads, with the results hidden.</p>
+    <p class="note">It only reads. It can’t launch, pause or spend. I run the ads for Addis Connect, a networking event in Addis Ababa, so those are the ads it was tested on.</p>
+  </header>
+
+  <div class="test" role="group" aria-labelledby="h-test">
+    <h2 id="h-test">It didn’t pass</h2>
+    <p class="sub">The question: which of two ads sold tickets for less? The scoring rules were written down and saved before any result was opened.</p>
+    <div class="plot">
+      <div class="lines" aria-hidden="true"><i class="coin" style="--v:50%"><em>coin flip, 50%</em></i><i class="pass" style="--v:65%"><em>had to beat 65%</em></i></div>
+      <div class="row us"><span>The council, seven advisors</span><div class="track"><div class="fill" style="--v:55%"><b>55%</b></div></div></div>
+      <div class="row"><span>One AI agent with my written ads playbook</span><div class="track"><div class="fill" style="--v:42.5%"><b>42.5%</b></div></div></div>
+    </div>
+    <p class="after">The council put 11 of 20 pairs in the right order. The playbook agent got 8.5. With ten ads, anything from about 35% to 65% can be luck, so 55% is no better than guessing.</p>
+    <p class="small">All seven advisors put the same ad last: a plain crowd clip with no price and no date. It came second of the five tested from its campaign, at $1.66 a purchase. That miss is now written into the tool’s instructions.</p>
+  </div>
+
+  <div class="rule">
+    <p class="k">So the rule is</p>
+    <p class="big">Use it to find what’s wrong with an ad. <em>Never to pick the winner.</em></p>
+  </div>
+
+  <section aria-labelledby="h-steps">
+    <h2 id="h-steps">How one run works</h2>
+    <p class="sub">Every step leaves a file, so I can open any call later and see why it was made.</p>
+    <ol class="steps">
+      <li><b>Build the evidence</b><p>A script writes out every word said in the video, the first three seconds as stills, and a sheet of 20 frames. For a live campaign it pulls the numbers from Meta. An advisor can only judge what is in that folder.</p></li>
+      <li><b>Seat three or four advisors</b><p>One owns the question, one is likely to disagree, one checks the money. Each works alone and scores every option from 0 to 10.</p></li>
+      <li><b>Push back</b><p>The facts in each answer are checked against the evidence. If everyone agrees, two of them are ordered to argue the other side.</p></li>
+      <li><b>Let them argue</b><p>They read each other and answer. They can move, but they have to say what moved them.</p></li>
+      <li><b>Check every quote</b><p>A quote has to be in that advisor’s own source material, under the source it names. If it isn’t, it gets cut. Three fakes were planted to test the checker, and it caught all three.</p></li>
+      <li><b>Leave a prediction</b><p>Each call ends with a number and a date. A week or so later it gets marked right or wrong.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-run">
+    <h2 id="h-run">One real run</h2>
+    <p class="sub">A 20-second invite video for the fifth event, five days before the doors open. Should it run as an ad?</p>
+    <div class="run">
+      <div class="card">
+        <p class="k">The call</p>
+        <p class="verdict">Fix, then launch</p>
+        <p>7.1 out of 10, confidence 6</p>
+        <table>
+          <thead><tr><th scope="col">Advisor</th><th scope="col">Backs it</th></tr></thead>
+          <tbody>
+            <tr><td>Ads that don’t look like ads</td><td>7 / 10</td></tr>
+            <tr><td>Hooks and copy</td><td>8 / 10</td></tr>
+            <tr><td>Event tickets</td><td>6 / 10</td></tr>
+            <tr><td>Attention</td><td>8 / 10</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <p class="k">What it found</p>
+        <ul>
+          <li><b>A wrong price.</b> The last frame said 800 ETB. The ticket page had moved to 1,200 that evening.</li>
+          <li><b>An empty room.</b> It’s an ad for meeting people, and the first two shots after the hello were an empty dining room and an empty bar.</li>
+          <li><b>A forecast that couldn’t happen.</b> Two advisors expected eight or more sales from this one ad. The whole campaign had about $25 left, enough for about 13. They came down to about 3.</li>
+          <li><b>A better use of the day.</b> Message the people who already have tickets first, and ask each to bring someone. That costs nothing.</li>
+        </ul>
+      </div>
+    </div>
+    <p>The prediction it left: 2 to 5 tracked purchases for the fixed ad, to be checked on 20 December 2026.</p>
+  </section>
+
+  <section aria-labelledby="h-seats">
+    <h2 id="h-seats">Who is on the panel</h2>
+    <p class="sub">Each advisor owns one question. Five of them were built from 211 public videos, about 829,000 words. All 1,020 quotes in their notes were checked against the transcripts.</p>
+    <ul class="seats">
+      <li><b>Ads that don’t look like ads</b><span>Does this sell without looking like an ad?</span></li>
+      <li><b>Hooks and copy</b><span>Would these words stop the right person?</span></li>
+      <li><b>Structure and numbers</b><span>Is there enough data to change anything?</span></li>
+      <li><b>Budget and platform</b><span>What is right at a few dollars a day?</span></li>
+      <li><b>Event tickets</b><span>Will this fill the room in the days left?</span></li>
+      <li><b>The offer and the money</b><span>Does a sale bring in more than it costs? Borrowed from the engine.</span></li>
+      <li><b>Attention</b><span>Would it earn a look without paid reach? Borrowed from the engine.</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-mine">
+    <h2 id="h-mine">What’s mine, and what isn’t</h2>
+    <div class="mine">
+      <div><h3>Not mine: the engine</h3><p>The debate rounds and the live view come from <a href="https://github.com/nateherkai/roast-room">Roast Room</a>, an open-source project by AI Automation Society (MIT license).</p></div>
+      <div><h3>Mine: what it judges, and the test</h3><p>I directed Claude Code to build the five ad advisors, the evidence step, the quote checker, the prediction log and the backtest. I set the terms: hide the results, run it against my own playbook, and publish the score whatever it is.</p></div>
+      <div><h3>How the test was kept honest</h3><p>A script picked the ads, hid the names and did the scoring. Both sides ran in sealed sessions that could only open their own folder. The logs show no tries to leave it.</p></div>
+      <div><h3>What it can’t tell you</h3><p>Ten ads is a small test, and only 5 of the 20 pairs had enough sales behind them to be clear. It beat the playbook agent, but by little enough that it could be luck.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Simulated advisors built from practitioners’ public videos. Not affiliated with or endorsed by them, or by Meta.</p>
+    <p>Built with Claude Code, Claude Sonnet, Python and the Meta Marketing API. Gemini described every test ad in the same plain way.</p>
+    <div><span>Devondre Woodard · December 2026</span><a href="../">Back to the portfolio</a></div>
+  </footer>
+</div>
+</body>
+</html>
